@@ -28,7 +28,8 @@ presale start, ticket limit, resale status, and direct links to club ticketing
 and league schedule pages. Ticket fields display “Ei vahvistettu” until their
 values are entered in `state/state.json`; the monitor detects source changes
 but does not automatically extract those values. The league marks are
-locally-rendered labels, not official league artwork. The league schedule links
+locally-rendered labels, not official league artwork. Team crests are custom
+monograms in club colors, not official club logos. The league schedule links
 lead to the official competition schedule pages; they are not yet match-specific
 pages for the still-unconfirmed April 2027 fixtures.
 

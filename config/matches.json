@@ -16,6 +16,28 @@
       "mark": "3.L"
     }
   },
+  "team_marks": {
+    "1. FC Köln": {"mark": "KOE", "color": "#ED1B24", "ink": "#FFFFFF"},
+    "1. FSV Mainz 05": {"mark": "M05", "color": "#C8102E", "ink": "#FFFFFF"},
+    "Borussia Dortmund": {"mark": "BVB", "color": "#FDE100", "ink": "#111111"},
+    "RB Leipzig": {"mark": "RBL", "color": "#E50046", "ink": "#FFFFFF"},
+    "Borussia Mönchengladbach": {"mark": "BMG", "color": "#FFFFFF", "ink": "#087A46"},
+    "FC Schalke 04": {"mark": "S04", "color": "#005CA9", "ink": "#FFFFFF"},
+    "SC Paderborn 07": {"mark": "SCP", "color": "#0077C8", "ink": "#FFFFFF"},
+    "FC Augsburg": {"mark": "FCA", "color": "#B7D9A8", "ink": "#174B2B"},
+    "VfL Bochum 1848": {"mark": "BOC", "color": "#005CA9", "ink": "#FFFFFF"},
+    "1. FC Nürnberg": {"mark": "FCN", "color": "#D40000", "ink": "#FFFFFF"},
+    "VfL Osnabrück": {"mark": "OSN", "color": "#171717", "ink": "#FFFFFF"},
+    "FC Energie Cottbus": {"mark": "FCE", "color": "#C8102E", "ink": "#FFFFFF"},
+    "Fortuna Düsseldorf": {"mark": "F95", "color": "#E30613", "ink": "#FFFFFF"},
+    "FC Würzburger Kickers": {"mark": "FWK", "color": "#D71920", "ink": "#FFFFFF"},
+    "MSV Duisburg": {"mark": "MSV", "color": "#009FE3", "ink": "#071B45"},
+    "SG Sonnenhof Großaspach": {"mark": "SGA", "color": "#A80018", "ink": "#FFFFFF"},
+    "SC Fortuna Köln": {"mark": "FCK", "color": "#D01027", "ink": "#FFFFFF"},
+    "FC Viktoria Köln": {"mark": "VKO", "color": "#BE132C", "ink": "#FFFFFF"},
+    "Alemannia Aachen": {"mark": "AAC", "color": "#FFDD00", "ink": "#111111"},
+    "1. FC Saarbrücken": {"mark": "FCS", "color": "#00559F", "ink": "#FFFFFF"}
+  },
   "matches": [
     {
       "id": "koeln-mainz",

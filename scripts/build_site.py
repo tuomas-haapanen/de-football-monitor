@@ -1,5 +1,6 @@
 import html
 import json
+import re
 from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -23,6 +24,28 @@ def kickoff_label(item: dict, timezone_name: str) -> str:
     return kickoff.strftime("%d.%m.%Y %H:%M %Z")
 
 
+def team_crest(team: str, team_marks: dict) -> str:
+    profile = team_marks.get(team, {})
+    mark = profile.get("mark", "".join(part[0] for part in team.split()[:3]))
+    color = profile.get("color", "#343a31")
+    ink = profile.get("ink", "#f2f1e9")
+    if not all(
+        isinstance(value, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", value)
+        for value in (color, ink)
+    ):
+        raise ValueError(f"Invalid team mark color for {team}")
+    return (
+        '<svg class="club-crest" viewBox="0 0 64 72" aria-hidden="true">'
+        f'<path d="M6 5h52v35c0 12-10 23-26 29C16 63 6 52 6 40z" '
+        f'fill="{color}" stroke="#d8dbcf" stroke-width="2"/>'
+        '<path d="M12 11h40v29c0 9-7 17-20 23C19 57 12 49 12 40z" '
+        'fill="none" stroke="rgba(16,18,15,.35)" stroke-width="1"/>'
+        f'<text x="32" y="39" text-anchor="middle" dominant-baseline="middle" '
+        f'font-family="system-ui, sans-serif" font-size="13" font-weight="900" '
+        f'letter-spacing="-.5" fill="{ink}">{esc(mark)}</text></svg>'
+    )
+
+
 def main() -> None:
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
@@ -32,6 +55,7 @@ def main() -> None:
     changes = state.get("changes_log", [])
     matches = config["matches"]
     league_resources = config.get("league_resources", {})
+    team_marks = config.get("team_marks", {})
     leagues = list(dict.fromkeys(item["league"] for item in matches))
     team_names = sorted(
         {
@@ -64,6 +88,8 @@ def main() -> None:
         home, away = (
             match_teams if len(match_teams) == 2 else (item["match"], "")
         )
+        home_crest = team_crest(home, team_marks)
+        away_crest = team_crest(away, team_marks)
         fixture_state = match_state.get("fixture", {})
         fixed_date = fixture_state.get("fixed_date")
         fixed_time = fixture_state.get("fixed_time")
@@ -121,9 +147,15 @@ def main() -> None:
                 <span class="fixture-time">{esc(shown_kickoff)}</span>
               </div>
               <div class="teams">
-                <div class="team-name">{esc(home)}</div>
+                <div class="team-side">
+                  {home_crest}
+                  <div class="team-name">{esc(home)}</div>
+                </div>
                 <div class="versus" aria-label="vastaan">VS</div>
-                <div class="team-name away">{esc(away)}</div>
+                <div class="team-side">
+                  {away_crest}
+                  <div class="team-name away">{esc(away)}</div>
+                </div>
               </div>
               <div class="venue">
                 <span class="venue-mark" aria-hidden="true"></span>
@@ -273,10 +305,12 @@ def main() -> None:
     .league-mark {{ display: inline-grid; min-width: 34px; height: 27px; place-items: center; padding: 0 5px; border: 1px solid rgba(211, 243, 107, .55); color: var(--lime); font-size: .55rem; font-weight: 900; letter-spacing: -.03em; }}
     .league-tag {{ color: var(--lime); font-size: .65rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }}
     .fixture-time {{ margin-left: auto; color: #c6c8bd; font-size: .69rem; font-variant-numeric: tabular-nums; white-space: nowrap; }}
-    .teams {{ display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 9px; align-items: center; margin: 28px 0 18px; }}
-    .team-name {{ font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 820; line-height: 1.05; letter-spacing: -.055em; overflow-wrap: anywhere; }}
-    .team-name.away {{ text-align: right; }}
-    .versus {{ color: #767b6d; font-size: .57rem; text-align: center; font-weight: 800; letter-spacing: .06em; }}
+    .teams {{ display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 9px; align-items: start; margin: 25px 0 18px; }}
+    .team-side {{ display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 9px; text-align: center; }}
+    .club-crest {{ display: block; width: 49px; height: 55px; flex: 0 0 auto; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .28)); }}
+    .team-name {{ font-size: clamp(1rem, 1.8vw, 1.45rem); font-weight: 820; line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; }}
+    .team-name.away {{ text-align: center; }}
+    .versus {{ margin-top: 21px; color: #767b6d; font-size: .57rem; text-align: center; font-weight: 800; letter-spacing: .06em; }}
     .venue {{ display: flex; align-items: center; gap: 8px; min-height: 22px; color: #d2d3cb; font-size: .76rem; }}
     .venue-mark {{ width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid var(--lime); transform: rotate(45deg); }}
     .venue-city {{ color: var(--muted); }}
@@ -339,7 +373,8 @@ def main() -> None:
       .filters button {{ width: 100%; }}
       .fixture-grid {{ grid-template-columns: 1fr; }}
       .fixture-card {{ padding: 19px 19px 15px; }}
-      .team-name {{ font-size: 1.48rem; }}
+      .team-name {{ font-size: 1.12rem; }}
+      .club-crest {{ width: 43px; height: 49px; }}
       .ticket-strip {{ gap: 6px; }}
       .ticket-strip > div {{ padding: 9px 8px; }}
       .ticket-strip dt {{ font-size: .54rem; }}
