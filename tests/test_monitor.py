@@ -96,6 +96,10 @@ class MonitorTests(unittest.TestCase):
         self.assertIn('id="filter-team"', page)
         self.assertIn('id="filter-date"', page)
         self.assertEqual(page.count('class="fixture-card'), 10)
+        self.assertEqual(page.count('class="source-links"'), 10)
+        self.assertNotIn("ticket-strip", page)
+        self.assertNotIn("date-tracker", page)
+        self.assertNotIn("source-details", page)
 
 
 if __name__ == "__main__":

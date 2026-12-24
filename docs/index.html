@@ -104,15 +104,8 @@
       transition: transform .2s ease, border-color .2s ease, background .2s ease;
     }
     .fixture-card:hover { transform: translateY(-3px); border-color: rgba(211, 243, 107, .44); }
-    .fixture-card.featured { border-color: rgba(211, 243, 107, .55); }
-    .fixture-card.featured::before {
-      content: "FOCUS"; position: absolute; right: -34px; top: 18px; width: 132px;
-      padding: 5px 0; background: var(--lime); color: #15190d; text-align: center;
-      transform: rotate(38deg); font-size: .56rem; letter-spacing: .15em; font-weight: 900;
-    }
     .fixture-topline { display: flex; align-items: center; gap: 8px; min-height: 24px; padding-right: 56px; }
     .league-tag { color: var(--lime); font-size: .65rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }
-    .priority-tag { color: #f3bb91; font-size: .58rem; letter-spacing: .09em; font-weight: 800; }
     .fixture-time { margin-left: auto; color: #c6c8bd; font-size: .69rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .teams { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 9px; align-items: center; margin: 28px 0 18px; }
     .team-name { font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 820; line-height: 1.05; letter-spacing: -.055em; overflow-wrap: anywhere; }
@@ -121,36 +114,9 @@
     .venue { display: flex; align-items: center; gap: 8px; min-height: 22px; color: #d2d3cb; font-size: .76rem; }
     .venue-mark { width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid var(--lime); transform: rotate(45deg); }
     .venue-city { color: var(--muted); }
-    .date-tracker { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 13px; background: rgba(10, 12, 9, .52); border-left: 2px solid #828b70; }
-    .date-tracker strong { display: block; font-size: .88rem; font-variant-numeric: tabular-nums; }
-    .fixture-status { max-width: 46%; color: #aeb1a6; font-size: .57rem; line-height: 1.4; letter-spacing: .08em; text-align: right; }
-    .date-tracker.confirmed { border-color: var(--lime); }
-    .date-tracker.confirmed .fixture-status { color: var(--lime); }
-    .date-tracker.changed, .date-tracker.error { border-color: var(--orange); }
-    .date-tracker.changed .fixture-status, .date-tracker.error .fixture-status { color: #ffad94; }
-    .ticket-strip { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 9px; margin-top: 22px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .ticket-strip > div { min-width: 0; }
-    .micro-label { display: block; margin-bottom: 6px; color: #8d9185; font-size: .55rem; letter-spacing: .12em; }
-    .ticket-strip strong { display: block; color: #e6e7df; font-size: .73rem; font-weight: 650; overflow-wrap: anywhere; }
-    .fixture-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 13px; }
-    .status { display: inline-flex; align-items: center; gap: 7px; color: #adb1a5; font-size: .68rem; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #858b7c; }
-    .status.ok .status-dot { background: var(--lime); box-shadow: 0 0 10px rgba(211, 243, 107, .55); }
-    .status.changed { color: #ffb59d; }
-    .status.changed .status-dot, .status.error .status-dot { background: var(--orange); }
-    .checked { color: #858a7f; font-size: .63rem; text-align: right; }
-    .source-error { margin-top: 10px; color: #ffad94; font-size: .7rem; overflow-wrap: anywhere; }
-    .source-details { margin-top: 11px; border-top: 1px solid rgba(235, 239, 222, .08); }
-    .source-details summary { padding-top: 11px; color: #aeb1a6; cursor: pointer; font-size: .69rem; list-style-position: inside; }
-    .source-details summary:hover { color: var(--lime); }
-    .source-details ul { margin: 10px 0; padding-left: 17px; color: #d4d5cc; font-size: .73rem; line-height: 1.5; }
-    .source-details li { margin: 6px 0; overflow-wrap: anywhere; }
-    .fixture-notices { margin-top: 12px; color: #f3bb91; font-size: .72rem; }
-    .fixture-notices ul { color: #d4d5cc; }
-    .source-url { display: block; margin-top: 3px; color: #8b9182; font-size: .62rem; overflow-wrap: anywhere; }
     .quiet { color: var(--muted); font-size: .74rem; line-height: 1.5; }
-    .source-links { display: flex; flex-wrap: wrap; gap: 8px 17px; padding: 10px 0 4px; }
-    .source-links a { color: var(--lime); font-size: .68rem; text-decoration: none; }
+    .source-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .source-links a { display: inline-flex; min-height: 38px; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid rgba(211, 243, 107, .28); border-radius: 3px; color: var(--lime); font-size: .7rem; text-decoration: none; }
     .source-links a:hover { text-decoration: underline; }
     .activity { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; margin: 42px 0 0; padding: 23px; border: 1px solid var(--line); background: rgba(24, 27, 23, .62); }
     .activity h2 { margin: 0; font-size: 1rem; letter-spacing: -.02em; }
@@ -194,9 +160,6 @@
       .fixture-grid { grid-template-columns: 1fr; }
       .fixture-card { padding: 19px 19px 15px; }
       .team-name { font-size: 1.48rem; }
-      .ticket-strip { gap: 7px; }
-      .micro-label { font-size: .52rem; }
-      .ticket-strip strong { font-size: .7rem; }
       .activity { grid-template-columns: 1fr; gap: 15px; margin-top: 29px; padding: 18px; }
       footer { display: block; margin-top: 34px; }
       footer span { display: block; }
@@ -220,8 +183,8 @@
           <div class="eyebrow">Saksan jalkapallo · kevät 2027</div>
           <h1 id="page-title">Bundetour<span>2027 kevät</span></h1>
           <p class="hero-copy">
-            Ottelut, lippuikkunat ja viralliset lähteet yhdessä paikassa.
-            Seuranta kokoaa muutokset — sinä näet, mistä tieto tulee.
+            Ottelut, pelipaikat ja suorat linkit virallisiin lähteisiin
+            yhdessä paikassa.
           </p>
         </div>
         <aside class="hero-aside" aria-label="Seurannan päivämäärät">
@@ -282,8 +245,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 13:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">1. FC Köln</div>
@@ -294,51 +256,17 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 RheinEnergieStadion <span class="venue-city">/ Köln</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 13:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Tickets | 1. FC KÃ¶ln FC.de Fanshop Werde FC Ticketshop Aktuelles Mannschaften Club Service Fans FC.de Fanshop Werde FC Ticketshop de Tickets Sie sind hier: Startseite î Service î Sta <span class="source-url">https://fc.de/service/stadionerlebnis/ticketing</span></li><li>p Werde FC Ticketshop Aktuelles Mannschaften Club Service Fans FC.de Fanshop Werde FC Ticketshop de Tickets Sie sind hier: Startseite î Service î Stadionerlebnis Tickets î Stadionerlebnis Tageskarten Tageskarten Dauerkarten Dauerkarten Hospitality Hospitality FC-Frauen, U21 &amp; U19 <span class="source-url">https://fc.de/service/stadionerlebnis/ticketing</span></li><li>de Fanshop Werde FC Ticketshop de Tickets Sie sind hier: Startseite î Service î Stadionerlebnis Tickets î Stadionerlebnis Tageskarten Tageskarten Dauerkarten Dauerkarten Hospitality Hospitality FC-Frauen, U21 &amp; U19 FC-Frauen, U21 &amp; U19 Alle Preise im Ãberblick Alle Preise im Ãbe <span class="source-url">https://fc.de/service/stadionerlebnis/ticketing</span></li><li>lÃ¤uft sich auf zehn Prozent der GesamtkapazitÃ¤t (Sitz- und StehplÃ¤tze) und liegt somit bei 5.000 Tickets. Nach Abzug vertraglicher, verpflichtender und sonstiger Kontingente stehen rund 15.000 Tageskarten fÃ¼r den Verkauf zur VerfÃ¼gung. Mit Beginn des jeweiligen VerkaufsstartsÂ kÃ¶n <span class="source-url">https://fc.de/service/stadionerlebnis/ticketing</span></li><li>ageskarten fÃ¼r den Verkauf zur VerfÃ¼gung. Mit Beginn des jeweiligen VerkaufsstartsÂ kÃ¶nnen diese Karten im Ticketshop erworben werden. Sofern nicht das gesamte Gastkontingent abgerufen und keine Sicherheitsbedenken bestehen, kÃ¶nnen Gasttickets auch an Heimfans vergeben werden. Aufg <span class="source-url">https://fc.de/service/stadionerlebnis/ticketing</span></li><li>kets auch an Heimfans vergeben werden. Aufgrund dessen kann die Anzahl der zur VerfÃ¼gung stehenden Tickets variieren. Wie erhalte ich Tickets fÃ¼r die Heimspiele? FÃ¼r jedes Heimspiel bestimmt der FC einen eigenenÂ Vorverkaufstermin â exklusiv fÃ¼r Mitglieder. Dieser wird rechtzeitig <span class="source-url">https://fc.de/service/stadionerlebnis/ticketing</span></li></ul>
-                <div class="source-links"><a href="https://fc.de/service/stadionerlebnis/ticketing" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://fc.de/service/stadionerlebnis/ticketing" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
-            <article class="fixture-card featured"
+            <article class="fixture-card"
               data-league="Bundesliga"
               data-home="Borussia Dortmund"
               data-away="RB Leipzig"
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
-                <span class="priority-tag">ERITYISSEURANTA</span>
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 13:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">Borussia Dortmund</div>
@@ -349,40 +277,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Signal Iduna Park <span class="venue-city">/ Dortmund</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 13:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status changed">
-                  <span class="status-dot" aria-hidden="true"></span>Lähdesivu muuttui
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>BVB-Tickets | Offizieller Shop [Hier Tickets kaufen] JavaScript ist deaktiviert Sie haben in Ihrem Browser JavaScript deaktiviert, dies wird jedoch von unserer Website benötigt. Bitte aktivie <span class="source-url">https://www.bvb.de/de/de/tickets.html</span></li><li>BVB-Tickets | Offizieller Shop [Hier Tickets kaufen] JavaScript ist deaktiviert Sie haben in Ihrem Browser JavaScript deaktiviert, dies wird jedoch von unserer Website benötigt. Bitte aktivieren Sie JavaScript in Ihrem Brows <span class="source-url">https://www.bvb.de/de/de/tickets.html</span></li><li>rowser. SPRACHE Deutsch English Vielleicht wirst du hier fündig: News Mannschaften Männer Spielplan Tickets Fanshop BVB-TV Kontakt BVB-Account Melde Dich jetzt an oder registriere Dich und profitiere von den Vorteilen des BVB-Accounts : Personalisierte Inhalte, die wirklich zu Dir passe <span class="source-url">https://www.bvb.de/de/de/tickets.html</span></li><li>LOGOUT Bist Du Dir sicher, dass Du Dich aus deinem BVB-Account ausloggen möchtest? ABBRECHEN LOGOUT Tickets Fanshop BVB-TV Mitgliedschaft Service Aktuelles News BVB-TV BVB-Podcasts Gefühlt Abseits Nachwuchspodcast Fan-Podcast Gebaut für Fußball Netradio BVB-Blindenreportage Transfers Ma <span class="source-url">https://www.bvb.de/de/de/tickets.html</span></li><li>Mannschaften Fußball Männer Frauen 1. Mannschaft 2. Mannschaft U17 U16 Heimspiele &amp; Trainingsstätte Tickets &amp; Kontakt Partner Nachwuchs U-Mannschaften U23 U19 U17 U16 U15 U14 U13 U12 U11 U10 U9 Erfolge Meister &amp; Pokal Leitende Personen Konzept &amp; Philosophie Konzept Vision Mission Überga <span class="source-url">https://www.bvb.de/de/de/tickets.html</span></li><li>1. Damen 2. Damen Jugend A-Jugend B-Jugend C-Jugend D-Jugend E-Jugend Spielstätten Chronik Partner Tickets &amp; Kontakt Tischtennis 1. Mannschaft Trainings- und Spielstätte Tickets Partner Integrationssport Torball Blindenfußball eFootball Turniere Challenges Gaming-News Team Dennis Malch <span class="source-url">https://www.bvb.de/de/de/tickets.html</span></li></ul>
-                <div class="source-links"><a href="https://www.bvb.de/de/de/tickets.html" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a><a href="https://www.bvb.de/de/de/tickets/ticket-informationen/zweitmarkt.html" target="_blank" rel="noopener noreferrer">Jälleenmyynti <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://www.bvb.de/de/de/tickets.html" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a><a href="https://www.bvb.de/de/de/tickets/ticket-informationen/zweitmarkt.html" target="_blank" rel="noopener noreferrer">Jälleenmyynti <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -392,8 +287,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 13:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">Borussia Mönchengladbach</div>
@@ -404,40 +298,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Borussia-Park <span class="venue-city">/ Mönchengladbach</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 13:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Tickets | Borussia Mönchengladbach <span class="source-url">https://www.borussia.de/tickets</span></li></ul>
-                <div class="source-links"><a href="https://www.borussia.de/tickets" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://www.borussia.de/tickets" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -447,8 +308,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 13:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">SC Paderborn 07</div>
@@ -459,40 +319,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Home Deluxe Arena <span class="venue-city">/ Paderborn</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 13:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Tickets kaufen - Tickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf <span class="source-url">https://www.scp07.de/Tickets-kaufen/</span></li><li>Tickets kaufen - Tickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf Facebook SCP07 au <span class="source-url">https://www.scp07.de/Tickets-kaufen/</span></li><li>Tickets kaufen - Tickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf Facebook SCP07 auf Instagra <span class="source-url">https://www.scp07.de/Tickets-kaufen/</span></li><li>ickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf Facebook SCP07 auf Instagram SCP07 auf WhatsApp LinkedIn SCP07 TV Teams Profis Mannschaft Spielplan Tabelle Trainingsz <span class="source-url">https://www.scp07.de/Tickets-kaufen/</span></li><li>t Behinderung Allgemeines Gästefans Mobilitätsservice SCP07-Fanclubs SCP07-Fanclubs Fanclubgründung Tickets Tickets Aktuelles Tickets kaufen FAQ Nachhaltigkeit Unsere Strategie Wir als SCP07 Unser Leitbild Unsere Vision Unsere Mission Unsere Ziele Herzblut. Verbindet. Unser Ansatz Unser <span class="source-url">https://www.scp07.de/Tickets-kaufen/</span></li><li>erung Allgemeines Gästefans Mobilitätsservice SCP07-Fanclubs SCP07-Fanclubs Fanclubgründung Tickets Tickets Aktuelles Tickets kaufen FAQ Nachhaltigkeit Unsere Strategie Wir als SCP07 Unser Leitbild Unsere Vision Unsere Mission Unsere Ziele Herzblut. Verbindet. Unser Ansatz Unsere Partne <span class="source-url">https://www.scp07.de/Tickets-kaufen/</span></li></ul>
-                <div class="source-links"><a href="https://www.scp07.de/Tickets-kaufen/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://www.scp07.de/Tickets-kaufen/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -502,8 +329,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">2. Bundesliga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 13:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">VfL Bochum 1848</div>
@@ -514,40 +340,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Ruhrstadion <span class="venue-city">/ Bochum</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 13:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Shop &amp; Tickets · VfL Bochum 1848 Aktuell Zurück News Termine 1848TV VfL -Echo Top-Themen Profis Frauen Talentwerk Fans Verein Teams Zurück Spielplan Tabelle Profis Frauen Unsere Teams Frauen &amp; M <span class="source-url">https://www.vfl-bochum.de/shop-tickets/</span></li><li>e Stadionführungen Besucher:innen-Infos Anreise + Parken Stadionordnung + Sicherheitspolitik Shop &amp; Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest <span class="source-url">https://www.vfl-bochum.de/shop-tickets/</span></li><li>onordnung + Sicherheitspolitik Shop &amp; Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live <span class="source-url">https://www.vfl-bochum.de/shop-tickets/</span></li><li>g + Sicherheitspolitik Shop &amp; Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben <span class="source-url">https://www.vfl-bochum.de/shop-tickets/</span></li><li>tspolitik Shop &amp; Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben? Sichere dir <span class="source-url">https://www.vfl-bochum.de/shop-tickets/</span></li><li>hop &amp; Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben? Sichere dir dein Ticke <span class="source-url">https://www.vfl-bochum.de/shop-tickets/</span></li></ul>
-                <div class="source-links"><a href="https://www.vfl-bochum.de/shop-tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://www.vfl-bochum.de/shop-tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -557,8 +350,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">2. Bundesliga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 13:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">VfL Osnabrück</div>
@@ -569,40 +361,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Bremer Brücke <span class="venue-city">/ Osnabrück</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 13:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Tickets für Heim- und Auswärtsspiele | VfL Osnabrück News Alle Meldungen VfL-TV Teams Kader Spielplan Tabelle Trainingszeiten Transfers Zum Nachwuchs Brücke Brückentag Ticketinfos Histori <span class="source-url">https://www.vfl.de/tickets</span></li><li>tinfos Historie Museum Stadionführung Events Stadionsanierung Awareness-Konzept Ticketing Übersicht Vorverkauf Preise Kinder &amp; Familien Gemeinwohltickets VfL Klubstruktur Erreichbarkeit Brücken bauen Verein Mitgliedschaft Jobs Business Unsere Partner Vermarktungsteam Partner werden Hospita <span class="source-url">https://www.vfl.de/tickets</span></li><li>tadion Fans Übersicht fanbeauftragte Fanprojekt Fanshops Fanclubs Liveradio Gästeinformationen Mehr Tickets Merch News Teams Brücke Ticketing VfL Business Partneraktionen Nachwuchs Fans Matchcenter ESport Tickets Merch Ticketing Die Heimspiele des VfL Osnabrück werden an der Bremer Brüc <span class="source-url">https://www.vfl.de/tickets</span></li><li>ts Merch News Teams Brücke Ticketing VfL Business Partneraktionen Nachwuchs Fans Matchcenter ESport Tickets Merch Ticketing Die Heimspiele des VfL Osnabrück werden an der Bremer Brücke im Stadtteil Schinkel ausgetragen. Unser Wohnzimmer weist eine Kapazität von 15.741 Zuschauern auf. Ei <span class="source-url">https://www.vfl.de/tickets</span></li><li>mmer weist eine Kapazität von 15.741 Zuschauern auf. Eintrittskarten können am einfachsten über den TICKET-SHOP erworben werden. Darüber hinaus können Tickets im Fanshop an der Bremer Brücke oder über die Ticket-Hotline erworben werden. Eine Reservierung von Eintrittskarten ist grundsä <span class="source-url">https://www.vfl.de/tickets</span></li><li>. Eintrittskarten können am einfachsten über den TICKET-SHOP erworben werden. Darüber hinaus können Tickets im Fanshop an der Bremer Brücke oder über die Ticket-Hotline erworben werden. Eine Reservierung von Eintrittskarten ist grundsätzlich nicht möglich. Alle News zu Tickets VERKAUFSS <span class="source-url">https://www.vfl.de/tickets</span></li></ul>
-                <div class="source-links"><a href="https://www.vfl.de/tickets" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://www.vfl.de/tickets" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -612,8 +371,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 15:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">Fortuna Düsseldorf</div>
@@ -624,40 +382,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 MERKUR SPIEL-ARENA <span class="venue-city">/ Düsseldorf</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 15:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Offizieller Ticketshop - Fortuna Düsseldorf 1895 e.V. - Home Zum Inhalt springen Homepage Mitglieder Shop Tickets Bewerbungsplattform 0 / € 0,00 Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung <span class="source-url">https://tickets.f95.de/f95/</span></li><li>eller Ticketshop - Fortuna Düsseldorf 1895 e.V. - Home Zum Inhalt springen Homepage Mitglieder Shop Tickets Bewerbungsplattform 0 / € 0,00 Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Über <span class="source-url">https://tickets.f95.de/f95/</span></li><li>Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfrag <span class="source-url">https://tickets.f95.de/f95/</span></li><li>enschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinder <span class="source-url">https://tickets.f95.de/f95/</span></li><li>elde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkar <span class="source-url">https://tickets.f95.de/f95/</span></li><li>eimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtst <span class="source-url">https://tickets.f95.de/f95/</span></li></ul>
-                <div class="source-links"><a href="https://tickets.f95.de/f95/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://tickets.f95.de/f95/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -667,8 +392,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 15:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">MSV Duisburg</div>
@@ -679,40 +403,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 MSV-Arena <span class="venue-city">/ Duisburg</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 15:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets <span class="source-url">https://www.msv-duisburg.de/aktuelles/tickets/</span></li><li>Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten <span class="source-url">https://www.msv-duisburg.de/aktuelles/tickets/</span></li><li>Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageska <span class="source-url">https://www.msv-duisburg.de/aktuelles/tickets/</span></li><li>Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageskarten Schiedsrichterkarten Gruppenkarten <span class="source-url">https://www.msv-duisburg.de/aktuelles/tickets/</span></li><li>Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageskarten Schiedsrichterkarten Gruppenkarten VVK Stel <span class="source-url">https://www.msv-duisburg.de/aktuelles/tickets/</span></li><li>aShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageskarten Schiedsrichterkarten Gruppenkarten VVK Stellen ATGB Newsletter Service-Hinweis Zebras im Netz News 24.12.2026 #MSVereint | Der ZebraShop macht Winterpause <span class="source-url">https://www.msv-duisburg.de/aktuelles/tickets/</span></li></ul>
-                <div class="source-links"><a href="https://www.msv-duisburg.de/aktuelles/tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://www.msv-duisburg.de/aktuelles/tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -722,8 +413,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 15:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">SC Fortuna Köln</div>
@@ -734,40 +424,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Südstadion <span class="venue-city">/ Köln</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 15:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Veranstaltungen von SC Fortuna Köln | vivenu Kopfzeile überspringen SC Fortuna Köln Homepage Mitglied werden Partner werden Fanshop Auswärtskarten SC Fortuna Köln Impressum des Veranstalters (öffnet in einem neuen Tab) Datenschutz des Veranstalters (öffnet in einem neuen Tab) AGB <span class="source-url">https://tickets.fortuna-koeln.de/</span></li></ul>
-                <div class="source-links"><a href="https://tickets.fortuna-koeln.de/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://tickets.fortuna-koeln.de/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
             <article class="fixture-card"
@@ -777,8 +434,7 @@
               data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
-
-                <span class="fixture-time">ALUSTAVA</span>
+                <span class="fixture-time">24.04.2027 15:00 EEST</span>
               </div>
               <div class="teams">
                 <div class="team-name">Alemannia Aachen</div>
@@ -789,40 +445,7 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Tivoli <span class="venue-city">/ Aachen</span>
               </div>
-              <div class="date-tracker waiting">
-                <div>
-                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
-                  <strong>24.04.2027 15:00 EEST</strong>
-                </div>
-                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
-              </div>
-              <div class="ticket-strip">
-                <div>
-                  <span class="micro-label">ENNAKKOMYYNTI</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">LIPPUKIINTIÖ</span>
-                  <strong>Ei vahvistettu</strong>
-                </div>
-                <div>
-                  <span class="micro-label">JÄLLEENMYYNTI</span>
-                  <strong>Tuntematon</strong>
-                </div>
-              </div>
-              <div class="fixture-bottom">
-                <span class="status ok">
-                  <span class="status-dot" aria-hidden="true"></span>Lähde tarkistettu
-                </span>
-                <span class="checked">Tarkistettu: 2026-12-24 08:06 EET</span>
-              </div>
-
-              <details class="source-details">
-                <summary>Havainnot ja viralliset linkit</summary>
-
-                <ul><li>Tickets | Tivoli | Alemannia Aachen Aktuell Nachrichten Termine Tivoli Echo Dauerkarten-Deal Radiostream Profis Mannschaft &amp; Trainer Spiele &amp; Tabelle Statistik Trainingsplan Geburtstage F <span class="source-url">https://www.alemannia-aachen.de/tivoli/tickets/</span></li><li>g Ansprechpartner Stellenanzeigen Jobbörse CSR Tivoli Stadion Stadiontouren Stadionsprecher Anreise Tickets Veranstaltungen Team Tivoli Akkreditierungen Stadionordnung Stadiongaststätte Klömpchensklub Gegen Rechtsextremismus am Tivoli Verbotene Symbolik am Tivoli Mitglieder Mitglied wer <span class="source-url">https://www.alemannia-aachen.de/tivoli/tickets/</span></li><li>ung Stadiongaststätte Klömpchensklub Gegen Rechtsextremismus am Tivoli Verbotene Symbolik am Tivoli Mitglieder Mitglied werden Downloads Kontakt Fans Fan-Infos Fanbeauftragte Fanbeirat Fan-Klubs Fanprojekt Archiv Saisonarchiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie <span class="source-url">https://www.alemannia-aachen.de/tivoli/tickets/</span></li><li>gaststätte Klömpchensklub Gegen Rechtsextremismus am Tivoli Verbotene Symbolik am Tivoli Mitglieder Mitglied werden Downloads Kontakt Fans Fan-Infos Fanbeauftragte Fanbeirat Fan-Klubs Fanprojekt Archiv Saisonarchiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafe <span class="source-url">https://www.alemannia-aachen.de/tivoli/tickets/</span></li><li>isonarchiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafel Kontakt Start Tickets Shop Aktuell Nachrichten Termine Tivoli Echo Dauerkarten-Deal Radiostream Profis Mannschaft &amp; Trainer Spiele &amp; Tabelle Statistik Trainingsplan Geburtstage Fußballschule Datenschut <span class="source-url">https://www.alemannia-aachen.de/tivoli/tickets/</span></li><li>hiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafel Kontakt Start Tivoli Tickets Aktuelles zum Ticketverkauf Aktuelles: Dauerkarten 2026/27 – Restrundenkarten ab sofort https://www.alemannia-aachen.de/aktuelles/nachrichten/faninfos/Jetzt-die-Restrunden-Dauerka <span class="source-url">https://www.alemannia-aachen.de/tivoli/tickets/</span></li></ul>
-                <div class="source-links"><a href="https://www.alemannia-aachen.de/tivoli/tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
-              </details>
+              <div class="source-links"><a href="https://www.alemannia-aachen.de/tivoli/tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
             </article>
 
         </div>
@@ -839,7 +462,7 @@
 
       <aside class="notice">
         <span class="notice-mark" aria-hidden="true">!</span>
-        <p><strong>Tarkista aina lähde.</strong> Päivä ja aika näkyvät suunnitelmana, kun ottelukohtaista virallista otteluohjelman lähdettä ei ole yhdistetty. Sivumuutos tai poimittu ilmoitus ei yksin vahvista ottelun uutta aikaa.</p>
+        <p><strong>Tarkista aina lähde.</strong> Päivä ja aika ovat suunnitelman mukaisia, kunnes ottelukohtainen virallinen otteluohjelma vahvistaa ne.</p>
       </aside>
     </main>
 
