@@ -1,7 +1,15 @@
+import os
 import unittest
 from datetime import datetime, timezone
+from unittest.mock import Mock, patch
 
-from scripts.check_matches import extract_signals, now_local_str
+from scripts.check_matches import (
+    compare_major_notices,
+    extract_major_notices,
+    extract_signals,
+    now_local_str,
+    send_email,
+)
 
 
 class MonitorTests(unittest.TestCase):
@@ -20,6 +28,61 @@ class MonitorTests(unittest.TestCase):
             now_local_str(instant, "Europe/Helsinki"),
             "2027-04-24 13:00 EEST",
         )
+
+    def test_extract_major_notice_includes_ticket_sale_date(self) -> None:
+        text = (
+            "Tickets für das Heimspiel. Der Vorverkauf beginnt am "
+            "12. Januar 2027 um 10 Uhr."
+        )
+
+        notices = extract_major_notices(text)
+
+        self.assertEqual(len(notices), 1)
+        self.assertIn("12. Januar 2027", notices[0])
+
+    def test_major_notice_comparison_ignores_initial_baseline(self) -> None:
+        self.assertEqual(
+            compare_major_notices(None, ["Vorverkauf ab 12. Januar"]),
+            [],
+        )
+
+    def test_major_notice_comparison_reports_added_and_removed_text(self) -> None:
+        changes = compare_major_notices(
+            ["Vorverkauf ab 12. Januar"],
+            ["Vorverkauf ab 19. Januar"],
+        )
+
+        self.assertEqual(len(changes), 2)
+        self.assertTrue(any("New notice" in change for change in changes))
+        self.assertTrue(
+            any("Notice removed or changed" in change for change in changes)
+        )
+
+    @patch.dict(
+        os.environ,
+        {
+            "SMTP_HOST": "smtp.example.com",
+            "SMTP_PORT": "587",
+            "SMTP_USER": "monitor@example.com",
+            "SMTP_PASS": "test-app-password",
+            "ALERT_EMAIL_TO": "recipient@example.com",
+        },
+        clear=True,
+    )
+    @patch("scripts.check_matches.smtplib.SMTP")
+    def test_send_email_uses_configured_smtp(
+        self, smtp_factory: Mock
+    ) -> None:
+        server = Mock()
+        smtp_factory.return_value.__enter__.return_value = server
+
+        send_email("Major update", "Check the official ticket source.")
+
+        smtp_factory.assert_called_once_with(
+            "smtp.example.com", 587, timeout=20
+        )
+        server.starttls.assert_called_once()
+        server.send_message.assert_called_once()
 
 
 if __name__ == "__main__":

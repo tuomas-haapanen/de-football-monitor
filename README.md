@@ -29,10 +29,19 @@ not independently verify those schedule details.
    **Actions → Monitor German Football Tickets → Run workflow**.
 3. Optional notifications:
    - Add `ALERT_WEBHOOK_URL` as a repository Actions secret to send Discord-style
-     webhook alerts.
-   - For email, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and
-     `ALERT_EMAIL_TO` as repository Actions secrets.
-   - Without these secrets, the website still updates; notifications are skipped.
+     alerts for source changes and fetch errors.
+   - Email is sent when detected notice text changes about ticket presales,
+     ticket availability/limits, resale opening/closing, or fixture dates/times.
+     Ordinary page edits do not send email. The first successful check records
+     a baseline and does not send an alert.
+   - To enable email, open **Settings → Secrets and variables → Actions** and
+     add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and
+     `ALERT_EMAIL_TO` as repository secrets. For Gmail, use `smtp.gmail.com`,
+     port `587`, your email address as `SMTP_USER`, and a Google App Password
+     as `SMTP_PASS` (not your normal account password). Other providers need
+     their own SMTP host and credentials.
+   - Never put email passwords or app passwords in the code or paste them into
+     chat. Without SMTP secrets, the site still updates, but email cannot be sent.
 4. After the first successful workflow run, GitHub shows the published Pages URL
    under **Settings → Pages** and on the workflow run.
 

@@ -28,6 +28,17 @@ SIGNAL_PATTERN = re.compile(
     r"verkaufsstart|verkauf startet)\b",
     re.IGNORECASE,
 )
+MAJOR_PATTERN = re.compile(
+    r"\b(?:vorverkauf|kartenverkauf|ticketverkauf|verkaufsbeginn|"
+    r"verkaufsstart|verkauf beginnt|verkauf startet|tickets? (?:ab|"
+    r"erhältlich|verfügbar|ausverkauft|nur noch)|karten (?:ab|"
+    r"erhältlich|verfügbar|ausverkauft|nur noch)|zweitmarkt "
+    r"(?:geöffnet|offen|geschlossen|verfügbar|öffnet|startet)|"
+    r"spieltermin|anstoß|anpfiff|spielbeginn|kick-?off|verschoben|"
+    r"verlegt|abgesagt|neuer termin|neu angesetzt|terminänderung|"
+    r"kontingent|ticketlimit|pro person|pro kunde)\b",
+    re.IGNORECASE,
+)
 
 
 def now_utc() -> datetime:
@@ -61,6 +72,36 @@ def extract_signals(text: str, limit: int = 8) -> list[str]:
     return snippets
 
 
+def extract_major_notices(text: str, limit: int = 8) -> list[str]:
+    notices = []
+    seen = set()
+    for match in MAJOR_PATTERN.finditer(text):
+        start = max(0, match.start() - 120)
+        end = min(len(text), match.end() + 200)
+        notice = " ".join(text[start:end].split())
+        if notice and notice not in seen:
+            notices.append(notice)
+            seen.add(notice)
+        if len(notices) >= limit:
+            break
+    return notices
+
+
+def compare_major_notices(
+    previous: list[str] | None, current: list[str]
+) -> list[str]:
+    if previous is None:
+        return []
+    old_notices = set(previous)
+    new_notices = set(current)
+    changes = [f"New notice: {notice}" for notice in sorted(new_notices - old_notices)]
+    changes.extend(
+        f"Notice removed or changed: {notice}"
+        for notice in sorted(old_notices - new_notices)
+    )
+    return changes
+
+
 def cooldown_ok(last_iso: str | None, now_dt: datetime, hours: int) -> bool:
     if not last_iso:
         return True
@@ -88,8 +129,23 @@ def send_email(subject: str, body: str) -> None:
     password = os.getenv("SMTP_PASS", "").strip()
     to_addr = os.getenv("ALERT_EMAIL_TO", "").strip()
 
-    if not (host and user and password and to_addr):
+    settings = {
+        "SMTP_HOST": host,
+        "SMTP_USER": user,
+        "SMTP_PASS": password,
+        "ALERT_EMAIL_TO": to_addr,
+    }
+    missing = [name for name, value in settings.items() if not value]
+    if len(missing) == len(settings):
+        print(
+            "Email not sent: configure SMTP_HOST, SMTP_USER, SMTP_PASS, "
+            "and ALERT_EMAIL_TO in repository Actions secrets."
+        )
         return
+    if missing:
+        raise RuntimeError(
+            "Incomplete email configuration; missing: " + ", ".join(missing)
+        )
 
     message = EmailMessage()
     message["Subject"] = subject
@@ -98,7 +154,9 @@ def send_email(subject: str, body: str) -> None:
     message.set_content(body)
 
     with smtplib.SMTP(host, port, timeout=20) as server:
+        server.ehlo()
         server.starttls()
+        server.ehlo()
         server.login(user, password)
         server.send_message(message)
 
@@ -114,6 +172,7 @@ def main() -> None:
     now_dt = now_utc()
     checked_at = now_local_str(now_dt, timezone_name)
     alert_lines = []
+    major_alert_lines = []
     error_lines = []
 
     for item in config["matches"]:
@@ -151,7 +210,17 @@ def main() -> None:
                 "changed": changed,
                 "error": None,
                 "signals": extract_signals(page_text),
+                "major_notices": extract_major_notices(page_text),
             }
+            major_changes = compare_major_notices(
+                prior_source.get("major_notices"),
+                current_sources[url]["major_notices"],
+            )
+            if major_changes:
+                major_alert_lines.append(
+                    f"- {item['match']} — {url}\n"
+                    + "\n".join(f"  {change}" for change in major_changes)
+                )
             if changed:
                 changed_urls.append(url)
             time.sleep(1)
@@ -202,20 +271,36 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    if alert_lines or error_lines:
+    if alert_lines or major_alert_lines or error_lines:
         body_parts = [f"German football monitor ({checked_at})"]
         if alert_lines:
             body_parts.append(
-                f"\nPossible source changes (cooldown {cooldown_hours} h):"
+                f"\nSource page changes (cooldown {cooldown_hours} h):"
             )
             body_parts.extend(alert_lines)
+        if major_alert_lines:
+            body_parts.append("\nPossible major ticket or fixture changes:")
+            body_parts.extend(major_alert_lines)
         if error_lines:
             body_parts.append("\nSource fetch errors:")
             body_parts.extend(error_lines)
         body = "\n".join(body_parts)
         print(body)
-        send_webhook(body)
-        send_email(f"Football monitor update ({checked_at})", body)
+        if alert_lines or error_lines:
+            send_webhook(body)
+        if major_alert_lines:
+            major_body = "\n".join(
+                [
+                    f"Major football tracking change ({checked_at})",
+                    "Possible ticket-sale, availability, resale, or fixture notice:",
+                    *major_alert_lines,
+                    "",
+                    "Please verify the details on the linked official source.",
+                ]
+            )
+            send_email(
+                f"Major football tracking change ({checked_at})", major_body
+            )
     else:
         print(f"No page changes or fetch errors ({checked_at}).")
 
