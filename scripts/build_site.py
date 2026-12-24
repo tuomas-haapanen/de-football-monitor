@@ -23,173 +23,412 @@ def kickoff_label(item: dict, timezone_name: str) -> str:
     return kickoff.strftime("%d.%m.%Y %H:%M %Z")
 
 
-def source_signals(match_state: dict) -> list[str]:
-    signals = []
-    for url, source in match_state.get("sources", {}).items():
-        for text in source.get("signals", []):
-            signals.append(f"{text} ({url})")
-    return signals[:6]
-
-
 def main() -> None:
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     state_matches = state.get("matches", {})
-    last_checked = state.get("last_checked_local") or "Ei vielä tarkistettu"
     timezone_name = config["timezone"]
+    last_checked = state.get("last_checked_local")
     changes = state.get("changes_log", [])
+    matches = config["matches"]
+    leagues = list(dict.fromkeys(item["league"] for item in matches))
+    match_date = date.fromisoformat(matches[0]["date"])
+    target_start, target_end = config["target_window"].split("..")
+    target_start_date = date.fromisoformat(target_start)
+    target_end_date = date.fromisoformat(target_end)
+    target_window = (
+        f"{target_start_date.day}.–{target_end_date.day}."
+        f"{target_end_date:%m.%Y}"
+    )
+    month_names = (
+        "tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu",
+        "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu",
+        "marraskuu", "joulukuu",
+    )
+    month_label = (
+        f"{month_names[match_date.month - 1]} / {match_date.year}"
+    )
+    status_labels = {
+        "unconfirmed": ("Odottaa ensimmäistä tarkistusta", "waiting"),
+        "monitoring": ("Lähde tarkistettu", "ok"),
+        "source_changed": ("Lähdesivu muuttui", "changed"),
+        "source_error": ("Lähde ei vastannut", "error"),
+        "partial_source_error": ("Osittainen lähdevirhe", "error"),
+    }
 
-    rows = []
-    for item in config["matches"]:
+    cards = []
+    for item in matches:
         match_state = state_matches.get(item["id"], {})
-        status = match_state.get("status", "unconfirmed")
-        status_labels = {
-            "unconfirmed": "Ei vielä tarkistettu",
-            "monitoring": "Seurannassa",
-            "source_changed": "Lähdesivu muuttui — tarkista",
-            "source_error": "Lähde ei vastannut",
-            "partial_source_error": "Osa lähteistä ei vastannut",
-        }
-        status_label = status_labels.get(status, status)
-        badge_class = "badge changed" if status == "source_changed" else "badge"
-        priority_badge = ""
-        if item.get("priority") == "high":
-            priority_badge = '<span class="badge priority">Erityisseuranta</span>'
-
-        sale_info = match_state.get("vvk_start") or "Ei vahvistettua tietoa"
-        limit_info = match_state.get("limit") or "Ei vahvistettua tietoa"
-        zweitmarkt = match_state.get("zweitmarkt") or "Tuntematon"
-        checked = match_state.get("last_ok_local") or "—"
-        links = [item["club_url"]]
-        if item.get("zweitmarkt_url"):
-            links.append(item["zweitmarkt_url"])
-        link_markup = "<br>".join(
-            f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
-            f'{ "Zweitmarkt" if url == item.get("zweitmarkt_url") else "Virallinen lippusivu" }'
-            "</a>"
-            for url in links
+        status, status_class = status_labels.get(
+            match_state.get("status", "unconfirmed"),
+            (match_state.get("status", "Tuntematon tila"), "waiting"),
         )
-        signals = source_signals(match_state)
-        if signals:
-            signal_markup = "<ul>" + "".join(
-                f"<li>{esc(signal)}</li>" for signal in signals
-            ) + "</ul>"
-        else:
-            signal_markup = (
-                '<span class="muted">Ei poimittuja lippu- tai '
-                "aikataulu-ilmoituksia.</span>"
-            )
+        teams = item["match"].split(" – ", maxsplit=1)
+        home, away = teams if len(teams) == 2 else (item["match"], "")
+        links = [(item["club_url"], "Virallinen lippusivu")]
+        if item.get("zweitmarkt_url"):
+            links.append((item["zweitmarkt_url"], "Jälleenmyynti"))
 
-        source_errors = [
-            f"{url}: {source['error']}"
-            for url, source in match_state.get("sources", {}).items()
-            if source.get("error")
-        ]
-        error_markup = ""
-        if source_errors:
-            error_markup = (
-                '<div class="error">'
-                + "<br>".join(esc(error) for error in source_errors)
+        source_links = "".join(
+            f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
+            f"{esc(label)} <span aria-hidden=\"true\">↗</span></a>"
+            for url, label in links
+        )
+        signals = []
+        errors = []
+        for url, source in match_state.get("sources", {}).items():
+            signals.extend(
+                f"{esc(signal)} <span class=\"source-url\">{esc(url)}</span>"
+                for signal in source.get("signals", [])
+            )
+            if source.get("error"):
+                errors.append(f"{url}: {source['error']}")
+
+        if signals:
+            notes = "".join(f"<li>{signal}</li>" for signal in signals[:6])
+            note_content = f"<ul>{notes}</ul>"
+        else:
+            note_content = (
+                '<p class="quiet">Ei vielä poimittuja lippu- tai '
+                "aikatauluilmoituksia.</p>"
+            )
+        if errors:
+            error_content = (
+                '<div class="source-error">'
+                + "<br>".join(esc(error) for error in errors)
                 + "</div>"
             )
+        else:
+            error_content = ""
 
-        rows.append(
+        priority = item.get("priority") == "high"
+        card_class = "fixture-card featured" if priority else "fixture-card"
+        priority_tag = (
+            '<span class="priority-tag">ERITYISSEURANTA</span>'
+            if priority
+            else ""
+        )
+        sale_info = match_state.get("vvk_start") or "Ei vahvistettu"
+        limit_info = match_state.get("limit") or "Ei vahvistettu"
+        resale_value = match_state.get("zweitmarkt") or "unknown"
+        resale_info = {
+            "unknown": "Tuntematon",
+            "closed": "Suljettu",
+            "open": "Avoinna",
+        }.get(resale_value, resale_value)
+        checked = match_state.get("last_ok_local") or "Ei vielä"
+        cards.append(
             f"""
-            <tr>
-              <td><strong>{esc(item['match'])}</strong><br>
-                <span class="muted">{esc(item['league'])}</span>
-                {priority_badge}
-              </td>
-              <td>{esc(kickoff_label(item, timezone_name))}<br>
-                <span class="muted">{esc(item['stadium'])}, {esc(item['city'])}</span>
-              </td>
-              <td><span class="{badge_class}">{esc(status_label)}</span><br>
-                <span class="muted">Tarkistettu: {esc(checked)}</span>
-                {error_markup}
-              </td>
-              <td>{esc(sale_info)}<br>
-                <span class="muted">Rajoitus: {esc(limit_info)}</span><br>
-                <span class="muted">Zweitmarkt: {esc(zweitmarkt)}</span>
-              </td>
-              <td>{signal_markup}</td>
-              <td>{link_markup}</td>
-            </tr>
+            <article class="{card_class}">
+              <div class="fixture-topline">
+                <span class="league-tag">{esc(item['league'])}</span>
+                {priority_tag}
+                <span class="fixture-time">{esc(kickoff_label(item, timezone_name))}</span>
+              </div>
+              <div class="teams">
+                <div class="team-name">{esc(home)}</div>
+                <div class="versus" aria-label="vastaan">VS</div>
+                <div class="team-name away">{esc(away)}</div>
+              </div>
+              <div class="venue">
+                <span class="venue-mark" aria-hidden="true"></span>
+                {esc(item['stadium'])} <span class="venue-city">/ {esc(item['city'])}</span>
+              </div>
+              <div class="ticket-strip">
+                <div>
+                  <span class="micro-label">ENNAKKOMYYNTI</span>
+                  <strong>{esc(sale_info)}</strong>
+                </div>
+                <div>
+                  <span class="micro-label">LIPPUKIINTIÖ</span>
+                  <strong>{esc(limit_info)}</strong>
+                </div>
+                <div>
+                  <span class="micro-label">JÄLLEENMYYNTI</span>
+                  <strong>{esc(resale_info)}</strong>
+                </div>
+              </div>
+              <div class="fixture-bottom">
+                <span class="status {status_class}">
+                  <span class="status-dot" aria-hidden="true"></span>{esc(status)}
+                </span>
+                <span class="checked">Tarkistettu: {esc(checked)}</span>
+              </div>
+              {error_content}
+              <details class="source-details">
+                <summary>Havainnot ja viralliset linkit</summary>
+                {note_content}
+                <div class="source-links">{source_links}</div>
+              </details>
+            </article>
             """
         )
 
-    log_markup = "".join(
-        f"<li>{esc(entry)}</li>" for entry in changes[:15]
-    ) or "<li>Ei havaittuja sivumuutoksia vielä.</li>"
-
+    activity_items = "".join(
+        f"<li>{esc(entry)}</li>" for entry in changes[:8]
+    ) or '<li class="quiet">Seuranta ei ole vielä havainnut muutoksia.</li>'
+    checked_label = last_checked or "Ei vielä ajettu"
+    league_tags = "".join(
+        f'<span class="league-chip">{esc(league)}</span>' for league in leagues
+    )
     page = f"""<!doctype html>
 <html lang="fi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
   <meta name="description" content="Kymmenen saksalaisen jalkapallo-ottelun aikataulu- ja lippuseuranta.">
-  <title>Saksan futismatka — ottelu- ja lippuseuranta</title>
+  <link rel="icon" href="data:,">
+  <title>Matchday Germany — futismatkan seuranta</title>
   <style>
-    :root {{ color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }}
-    body {{ margin: 0; background: #0f172a; color: #e2e8f0; }}
-    .wrap {{ max-width: 1280px; margin: 0 auto; padding: 24px; }}
-    h1 {{ margin: 0 0 6px; font-size: 1.65rem; }}
-    .meta, .muted {{ color: #94a3b8; }}
-    .meta {{ margin-bottom: 18px; }}
-    .notice, .card {{ background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 18px; }}
-    .notice {{ border-left: 4px solid #f59e0b; }}
-    .table-wrap {{ overflow-x: auto; }}
-    table {{ width: 100%; min-width: 980px; border-collapse: collapse; font-size: .92rem; }}
-    th, td {{ text-align: left; padding: 11px 12px; border-bottom: 1px solid #334155; vertical-align: top; }}
-    th {{ color: #cbd5e1; font-weight: 600; }}
-    a {{ color: #38bdf8; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-    .badge {{ display: inline-block; margin: 3px 4px 3px 0; padding: 3px 8px; border-radius: 999px; background: #334155; font-size: .75rem; }}
-    .priority {{ background: #ca8a04; color: #0f172a; font-weight: 700; }}
-    .changed {{ background: #7f1d1d; color: #fecaca; }}
-    .error {{ color: #fca5a5; overflow-wrap: anywhere; font-size: .82rem; margin-top: 6px; }}
-    ul {{ margin: 6px 0 0; padding-left: 18px; }}
-    li {{ margin-bottom: 5px; }}
-    .fine-print {{ color: #94a3b8; font-size: .88rem; line-height: 1.5; }}
+    :root {{
+      color-scheme: dark;
+      --bg: #10120f;
+      --surface: #181b17;
+      --surface-raised: #1e221d;
+      --line: rgba(235, 239, 222, .13);
+      --text: #f2f1e9;
+      --muted: #9c9f94;
+      --lime: #d3f36b;
+      --orange: #ff8659;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 86% 13%, rgba(147, 177, 82, .11), transparent 34rem),
+        radial-gradient(ellipse at 3% 43%, rgba(215, 116, 73, .07), transparent 30rem),
+        var(--bg);
+      min-height: 100vh;
+    }}
+    a {{ color: inherit; }}
+    a:focus-visible, summary:focus-visible {{ outline: 2px solid var(--lime); outline-offset: 4px; }}
+    .page-shell {{ max-width: 1440px; margin: auto; padding: 0 42px; }}
+    .masthead {{
+      height: 78px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); letter-spacing: .12em; text-transform: uppercase;
+      font-size: .7rem; font-weight: 750;
+    }}
+    .brand {{ display: flex; align-items: center; gap: 12px; }}
+    .brand-mark {{
+      width: 35px; height: 35px; display: grid; place-items: center;
+      color: #14170e; background: var(--lime); border-radius: 50%;
+      font-size: .66rem; letter-spacing: -.04em; font-weight: 950;
+    }}
+    .brand-name {{ color: var(--text); }}
+    .masthead-note {{ color: var(--muted); }}
+    .masthead-note b {{ color: var(--lime); font-weight: 750; }}
+    .hero {{
+      position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 285px;
+      gap: 48px; align-items: end; padding: 78px 0 68px; overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }}
+    .hero::after {{
+      content: ""; position: absolute; z-index: -1; width: 410px; height: 410px;
+      right: 46px; top: 10px; border: 1px solid rgba(211, 243, 107, .11);
+      border-radius: 50%; box-shadow: 0 0 0 42px rgba(211, 243, 107, .025),
+      0 0 0 84px rgba(211, 243, 107, .02);
+    }}
+    .eyebrow {{ color: var(--lime); text-transform: uppercase; letter-spacing: .17em; font-size: .69rem; font-weight: 800; }}
+    h1 {{
+      max-width: 920px; margin: 23px 0 20px; font-size: clamp(3.8rem, 9.5vw, 8.6rem);
+      line-height: .84; letter-spacing: -.09em; text-transform: uppercase; font-weight: 900;
+    }}
+    h1 span {{ display: block; color: var(--lime); }}
+    .hero-copy {{ max-width: 560px; margin: 0; color: #b7b9af; font-size: 1rem; line-height: 1.65; }}
+    .hero-aside {{
+      position: relative; z-index: 1; padding: 25px 0 0 24px;
+      border-left: 1px solid rgba(211, 243, 107, .45);
+    }}
+    .date-kicker {{ display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; font-size: .66rem; }}
+    .date-large {{ margin: 12px 0 5px; font-size: clamp(2.4rem, 4vw, 4rem); line-height: .95; letter-spacing: -.075em; font-weight: 850; }}
+    .date-month {{ color: var(--lime); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }}
+    .hero-meta {{ margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; line-height: 1.7; }}
+    .hero-meta strong {{ color: var(--text); }}
+    .stats {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 27px 0 0; background: var(--line); border: 1px solid var(--line); }}
+    .stat {{ padding: 17px 20px; background: var(--bg); }}
+    .stat-number {{ display: block; color: var(--lime); font-size: 1.75rem; font-weight: 850; letter-spacing: -.06em; }}
+    .stat-label {{ display: block; margin-top: 3px; color: var(--muted); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }}
+    .section-heading {{
+      display: flex; align-items: end; justify-content: space-between; gap: 20px;
+      padding: 54px 0 22px;
+    }}
+    .section-heading h2 {{ margin: 0; font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.055em; }}
+    .section-heading p {{ margin: 7px 0 0; color: var(--muted); font-size: .83rem; }}
+    .league-chips {{ display: flex; gap: 7px; flex-wrap: wrap; justify-content: end; }}
+    .league-chip {{ padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; color: #c7c9c0; font-size: .67rem; }}
+    .fixture-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }}
+    .fixture-card {{
+      position: relative; min-width: 0; padding: 21px 23px 16px; overflow: hidden;
+      background: linear-gradient(145deg, rgba(33, 37, 31, .96), rgba(22, 25, 21, .96));
+      border: 1px solid var(--line); border-radius: 4px;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }}
+    .fixture-card:hover {{ transform: translateY(-3px); border-color: rgba(211, 243, 107, .44); }}
+    .fixture-card.featured {{ border-color: rgba(211, 243, 107, .55); }}
+    .fixture-card.featured::before {{
+      content: "FOCUS"; position: absolute; right: -34px; top: 18px; width: 132px;
+      padding: 5px 0; background: var(--lime); color: #15190d; text-align: center;
+      transform: rotate(38deg); font-size: .56rem; letter-spacing: .15em; font-weight: 900;
+    }}
+    .fixture-topline {{ display: flex; align-items: center; gap: 8px; min-height: 24px; padding-right: 56px; }}
+    .league-tag {{ color: var(--lime); font-size: .65rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }}
+    .priority-tag {{ color: #f3bb91; font-size: .58rem; letter-spacing: .09em; font-weight: 800; }}
+    .fixture-time {{ margin-left: auto; color: #c6c8bd; font-size: .69rem; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+    .teams {{ display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 9px; align-items: center; margin: 28px 0 18px; }}
+    .team-name {{ font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 820; line-height: 1.05; letter-spacing: -.055em; overflow-wrap: anywhere; }}
+    .team-name.away {{ text-align: right; }}
+    .versus {{ color: #767b6d; font-size: .57rem; text-align: center; font-weight: 800; letter-spacing: .06em; }}
+    .venue {{ display: flex; align-items: center; gap: 8px; min-height: 22px; color: #d2d3cb; font-size: .76rem; }}
+    .venue-mark {{ width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid var(--lime); transform: rotate(45deg); }}
+    .venue-city {{ color: var(--muted); }}
+    .ticket-strip {{ display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 9px; margin-top: 22px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }}
+    .ticket-strip > div {{ min-width: 0; }}
+    .micro-label {{ display: block; margin-bottom: 6px; color: #8d9185; font-size: .55rem; letter-spacing: .12em; }}
+    .ticket-strip strong {{ display: block; color: #e6e7df; font-size: .73rem; font-weight: 650; overflow-wrap: anywhere; }}
+    .fixture-bottom {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 13px; }}
+    .status {{ display: inline-flex; align-items: center; gap: 7px; color: #adb1a5; font-size: .68rem; }}
+    .status-dot {{ width: 7px; height: 7px; border-radius: 50%; background: #858b7c; }}
+    .status.ok .status-dot {{ background: var(--lime); box-shadow: 0 0 10px rgba(211, 243, 107, .55); }}
+    .status.changed {{ color: #ffb59d; }}
+    .status.changed .status-dot, .status.error .status-dot {{ background: var(--orange); }}
+    .checked {{ color: #858a7f; font-size: .63rem; text-align: right; }}
+    .source-error {{ margin-top: 10px; color: #ffad94; font-size: .7rem; overflow-wrap: anywhere; }}
+    .source-details {{ margin-top: 11px; border-top: 1px solid rgba(235, 239, 222, .08); }}
+    .source-details summary {{ padding-top: 11px; color: #aeb1a6; cursor: pointer; font-size: .69rem; list-style-position: inside; }}
+    .source-details summary:hover {{ color: var(--lime); }}
+    .source-details ul {{ margin: 10px 0; padding-left: 17px; color: #d4d5cc; font-size: .73rem; line-height: 1.5; }}
+    .source-details li {{ margin: 6px 0; overflow-wrap: anywhere; }}
+    .source-url {{ display: block; margin-top: 3px; color: #8b9182; font-size: .62rem; overflow-wrap: anywhere; }}
+    .quiet {{ color: var(--muted); font-size: .74rem; line-height: 1.5; }}
+    .source-links {{ display: flex; flex-wrap: wrap; gap: 8px 17px; padding: 10px 0 4px; }}
+    .source-links a {{ color: var(--lime); font-size: .68rem; text-decoration: none; }}
+    .source-links a:hover {{ text-decoration: underline; }}
+    .activity {{ display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; margin: 42px 0 0; padding: 23px; border: 1px solid var(--line); background: rgba(24, 27, 23, .62); }}
+    .activity h2 {{ margin: 0; font-size: 1rem; letter-spacing: -.02em; }}
+    .activity-intro {{ margin-top: 7px; color: var(--muted); font-size: .7rem; line-height: 1.5; }}
+    .activity ul {{ margin: 0; padding-left: 17px; color: #c6c8bf; font-size: .76rem; line-height: 1.7; }}
+    .notice {{ display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; padding: 14px 17px; background: rgba(255, 134, 89, .07); border-left: 2px solid var(--orange); }}
+    .notice-mark {{ color: var(--orange); font-weight: 900; }}
+    .notice p {{ margin: 0; color: #b8b9b0; font-size: .75rem; line-height: 1.55; }}
+    .notice strong {{ color: #f0c1a8; }}
+    footer {{ display: flex; justify-content: space-between; gap: 20px; margin-top: 50px; padding: 20px 0 27px; border-top: 1px solid var(--line); color: #82877b; font-size: .66rem; line-height: 1.6; }}
+    footer span:last-child {{ text-align: right; }}
+    @media (max-width: 900px) {{
+      .page-shell {{ padding: 0 24px; }}
+      .hero {{ grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; padding: 65px 0 52px; }}
+      .fixture-grid {{ gap: 10px; }}
+      .fixture-card {{ padding: 18px 17px 14px; }}
+      .activity {{ grid-template-columns: 180px minmax(0, 1fr); }}
+    }}
+    @media (max-width: 650px) {{
+      .page-shell {{ padding: 0 17px; }}
+      .masthead {{ height: 64px; font-size: .58rem; }}
+      .brand-mark {{ width: 30px; height: 30px; }}
+      .masthead-note {{ max-width: 125px; text-align: right; line-height: 1.5; }}
+      .hero {{ display: block; padding: 55px 0 31px; }}
+      .hero::after {{ width: 230px; height: 230px; top: 105px; right: -103px; }}
+      h1 {{ margin: 19px 0 15px; font-size: clamp(2.9rem, 13.2vw, 5.2rem); }}
+      .hero-copy {{ max-width: 430px; font-size: .88rem; }}
+      .hero-aside {{ display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 8px 18px; margin-top: 28px; padding: 0; border: 0; }}
+      .hero-aside .date-kicker {{ grid-column: 1 / -1; }}
+      .date-large {{ margin: 2px 0; font-size: 2.8rem; }}
+      .date-month {{ text-align: right; }}
+      .hero-meta {{ grid-column: 1 / -1; margin-top: 7px; padding-top: 10px; }}
+      .stats {{ margin-top: 20px; }}
+      .stat {{ padding: 13px 10px; }}
+      .stat-number {{ font-size: 1.45rem; }}
+      .stat-label {{ font-size: .55rem; }}
+      .section-heading {{ display: block; padding: 39px 0 18px; }}
+      .league-chips {{ justify-content: start; margin-top: 14px; }}
+      .fixture-grid {{ grid-template-columns: 1fr; }}
+      .fixture-card {{ padding: 19px 19px 15px; }}
+      .team-name {{ font-size: 1.48rem; }}
+      .ticket-strip {{ gap: 7px; }}
+      .micro-label {{ font-size: .52rem; }}
+      .ticket-strip strong {{ font-size: .7rem; }}
+      .activity {{ grid-template-columns: 1fr; gap: 15px; margin-top: 29px; padding: 18px; }}
+      footer {{ display: block; margin-top: 34px; }}
+      footer span {{ display: block; }}
+      footer span:last-child {{ margin-top: 8px; text-align: left; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      *, *::before, *::after {{ scroll-behavior: auto !important; transition-duration: .01ms !important; }}
+    }}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>Saksan futismatka — ottelu- ja lippuseuranta</h1>
-    <div class="meta">Seurantaikkuna: {esc(config['target_window'].replace('..', ' – '))}
-      · Viimeksi tarkistettu: {esc(last_checked)} ({esc(timezone_name)})</div>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark">DF</span><span class="brand-name">Matchday Germany</span></div>
+      <div class="masthead-note">FUTISMATKA <b>· 26/27</b></div>
+    </header>
 
-    <section class="notice">
-      <strong>Huomio:</strong> Automaattinen seuranta havaitsee virallisten lähdesivujen
-      tekstimuutoksia ja näyttää niistä mahdollisia lippu-/aikatauluilmoituksia.
-      Se ei voi vahvistaa myynnin alkua tai ottelupäivän muutosta pelkän sivumuutoksen
-      perusteella. Tarkista tiedot aina virallisesta lähteestä.
-    </section>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">Saksan jalkapallo · kevät 2027</div>
+          <h1 id="page-title">Yksi viikonloppu.<span>Kymmenen peliä.</span></h1>
+          <p class="hero-copy">
+            Ottelut, lippuikkunat ja viralliset lähteet yhdessä paikassa.
+            Seuranta kokoaa muutokset — sinä näet, mistä tieto tulee.
+          </p>
+        </div>
+        <aside class="hero-aside" aria-label="Seurannan päivämäärät">
+          <span class="date-kicker">Seurantaikkuna</span>
+          <div class="date-large">{match_date.day:02d}</div>
+          <div class="date-month">{esc(month_label)}</div>
+          <div class="hero-meta">
+            Ottelut on ajoitettu lauantaille.<br>
+            <strong>Kaikki ajat: {esc(timezone_name)}</strong><br>
+            Viimeisin tarkistus: {esc(checked_label)}
+          </div>
+        </aside>
+      </section>
 
-    <section class="card table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Ottelu</th><th>Suunniteltu aika ja stadion</th>
-            <th>Lähteen tila</th><th>Lippuinfo</th>
-            <th>Mahdolliset ilmoitukset</th><th>Viralliset lähteet</th>
-          </tr>
-        </thead>
-        <tbody>{''.join(rows)}</tbody>
-      </table>
-    </section>
+      <section class="stats" aria-label="Seurannan yhteenveto">
+        <div class="stat"><span class="stat-number">{len(matches):02d}</span><span class="stat-label">Ottelua seurannassa</span></div>
+        <div class="stat"><span class="stat-number">{len(leagues):02d}</span><span class="stat-label">Sarjatasoa</span></div>
+        <div class="stat"><span class="stat-number">24<span style="font-size:.8em">/04</span></span><span class="stat-label">Ottelupäivä · 2027</span></div>
+      </section>
 
-    <section class="card">
-      <strong>Viimeisimmät lähdesivujen muutokset</strong>
-      <ul>{log_markup}</ul>
-    </section>
+      <section aria-labelledby="fixtures-heading">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Otteluohjelma / {esc(target_window)}</div>
+            <h2 id="fixtures-heading">Viikonlopun ottelut</h2>
+            <p>Kickoff-ajat näytetään Helsingin paikallisajassa.</p>
+          </div>
+          <div class="league-chips" aria-label="Sarjat">{league_tags}</div>
+        </div>
+        <div class="fixture-grid">
+          {''.join(cards)}
+        </div>
+      </section>
 
-    <p class="fine-print">
-      Aikataulu on käyttäjän toimittama suunnitelma. Lippu- ja aikataulutiedot
-      vahvistuvat vain, jos ne näkyvät lähdesivulla; sivun muutos ei itsessään
-      tarkoita ottelun tai lipunmyynnin muutosta. Seuranta tarkistaa sivut kerran
-      päivässä. Näytettävät ajat ovat Helsingin ajassa.
-    </p>
-  </main>
+      <aside class="activity" aria-labelledby="activity-heading">
+        <div>
+          <h2 id="activity-heading">Seurannan loki</h2>
+          <div class="activity-intro">Virallisten lähdesivujen havaitut muutokset.</div>
+        </div>
+        <ul>{activity_items}</ul>
+      </aside>
+
+      <aside class="notice">
+        <span class="notice-mark" aria-hidden="true">!</span>
+        <p><strong>Tarkista aina lähde.</strong> Seuranta havaitsee sivutekstin muutoksia ja poimii mahdollisia ilmoituksia, mutta muutos ei yksin vahvista lipunmyynnin alkua tai ottelupäivän muutosta.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Otteluohjelma on käyttäjän toimittama suunnitelma. Lippu- ja aikataulutiedot vahvistuvat vain virallisesta lähteestä.</span>
+      <span>PÄIVITTÄINEN TARKISTUS · {esc(timezone_name)}</span>
+    </footer>
+  </div>
 </body>
 </html>
 """
