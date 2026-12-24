@@ -2,6 +2,11 @@
   "timezone": "Europe/Helsinki",
   "cooldown_hours": 24,
   "target_window": "2027-04-23..2027-04-25",
+  "background_videos": [
+    "media/stadium-moment-1.mp4",
+    "media/stadium-moment-2.mp4",
+    "media/stadium-moment-3.mp4"
+  ],
   "league_resources": {
     "Bundesliga": {
       "fixtures_url": "https://www.bundesliga.com/en/bundesliga/matchday",

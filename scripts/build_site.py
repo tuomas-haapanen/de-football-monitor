@@ -54,6 +54,7 @@ def main() -> None:
     last_checked = state.get("last_checked_local")
     changes = state.get("changes_log", [])
     matches = config["matches"]
+    background_videos = json.dumps(config.get("background_videos", []))
     league_resources = config.get("league_resources", {})
     team_marks = config.get("team_marks", {})
     leagues = list(dict.fromkeys(item["league"] for item in matches))
@@ -222,15 +223,17 @@ def main() -> None:
     body {{
       margin: 0;
       color: var(--text);
-      background:
-        radial-gradient(ellipse at 86% 13%, rgba(147, 177, 82, .11), transparent 34rem),
-        radial-gradient(ellipse at 3% 43%, rgba(215, 116, 73, .07), transparent 30rem),
-        var(--bg);
+      background: var(--bg);
       min-height: 100vh;
     }}
     a {{ color: inherit; }}
     a:focus-visible, summary:focus-visible {{ outline: 2px solid var(--lime); outline-offset: 4px; }}
-    .page-shell {{ max-width: 1440px; margin: auto; padding: 0 42px; }}
+    .page-backdrop {{ position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; background: #080908; }}
+    .backdrop-photos {{ position: absolute; inset: -2%; display: flex; filter: saturate(.62) brightness(.58) blur(2px); transform: scale(1.02); }}
+    .backdrop-photos img {{ width: 50%; height: 100%; flex: 1 1 50%; object-fit: cover; }}
+    .page-backdrop video {{ position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; filter: saturate(.72) brightness(.68); }}
+    .backdrop-shade {{ position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 9, .74), rgba(10, 12, 9, .53) 38%, rgba(10, 12, 9, .77)); }}
+    .page-shell {{ position: relative; z-index: 3; max-width: 1440px; margin: auto; padding: 0 42px; }}
     .masthead {{
       height: 78px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--line); letter-spacing: .12em; text-transform: uppercase;
@@ -273,7 +276,7 @@ def main() -> None:
     .hero-meta {{ margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; line-height: 1.7; }}
     .hero-meta strong {{ color: var(--text); }}
     .stats {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 27px 0 0; background: var(--line); border: 1px solid var(--line); }}
-    .stat {{ padding: 17px 20px; background: var(--bg); }}
+    .stat {{ padding: 17px 20px; background: rgba(16, 18, 15, .66); }}
     .stat-number {{ display: block; color: var(--lime); font-size: 1.75rem; font-weight: 850; letter-spacing: -.06em; }}
     .stat-label {{ display: block; margin-top: 3px; color: var(--muted); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }}
     .section-heading {{
@@ -295,7 +298,8 @@ def main() -> None:
     .fixture-card[hidden] {{ display: none; }}
     .fixture-card {{
       position: relative; min-width: 0; padding: 21px 23px 16px; overflow: hidden;
-      background: linear-gradient(145deg, rgba(33, 37, 31, .96), rgba(22, 25, 21, .96));
+      background: linear-gradient(145deg, rgba(33, 37, 31, .82), rgba(22, 25, 21, .78));
+      backdrop-filter: blur(7px);
       border: 1px solid var(--line); border-radius: 4px;
       transition: transform .2s ease, border-color .2s ease, background .2s ease;
     }}
@@ -322,15 +326,6 @@ def main() -> None:
     .source-links {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); }}
     .source-links a {{ display: inline-flex; min-height: 38px; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid rgba(211, 243, 107, .28); border-radius: 3px; color: var(--lime); font-size: .7rem; text-decoration: none; }}
     .source-links a:hover {{ text-decoration: underline; }}
-    .atmosphere {{ margin: 46px 0 7px; }}
-    .atmosphere-heading {{ display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 17px; }}
-    .atmosphere-heading h2 {{ margin: 6px 0 0; font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.055em; }}
-    .atmosphere-heading p {{ max-width: 360px; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }}
-    .media-grid {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }}
-    .media-card {{ min-width: 0; margin: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }}
-    .media-card img, .media-card video {{ display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #080908; }}
-    .media-card video {{ object-fit: contain; }}
-    .media-card figcaption {{ min-height: 43px; padding: 10px 11px; color: #d3d4ca; font-size: .65rem; line-height: 1.4; }}
     .activity {{ display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; margin: 42px 0 0; padding: 23px; border: 1px solid var(--line); background: rgba(24, 27, 23, .62); }}
     .activity h2 {{ margin: 0; font-size: 1rem; letter-spacing: -.02em; }}
     .activity-intro {{ margin-top: 7px; color: var(--muted); font-size: .7rem; line-height: 1.5; }}
@@ -346,7 +341,6 @@ def main() -> None:
       .hero {{ grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; padding: 65px 0 52px; }}
       .fixture-grid {{ gap: 10px; }}
       .fixture-card {{ padding: 18px 17px 14px; }}
-      .media-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
       .activity {{ grid-template-columns: 180px minmax(0, 1fr); }}
     }}
     @media (max-width: 650px) {{
@@ -379,11 +373,6 @@ def main() -> None:
       .ticket-strip > div {{ padding: 9px 8px; }}
       .ticket-strip dt {{ font-size: .54rem; }}
       .ticket-strip dd {{ font-size: .68rem; }}
-      .atmosphere {{ margin-top: 34px; }}
-      .atmosphere-heading {{ display: block; }}
-      .atmosphere-heading p {{ margin-top: 8px; }}
-      .media-grid {{ grid-template-columns: 1fr 1fr; }}
-      .media-card figcaption {{ min-height: 39px; }}
       .activity {{ grid-template-columns: 1fr; gap: 15px; margin-top: 29px; padding: 18px; }}
       footer {{ display: block; margin-top: 34px; }}
       footer span {{ display: block; }}
@@ -395,6 +384,14 @@ def main() -> None:
   </style>
 </head>
 <body>
+  <div class="page-backdrop" aria-hidden="true">
+    <div class="backdrop-photos">
+      <img src="media/dortmund-stadium.jpg" alt="" width="1800" height="1350">
+      <img src="media/dusseldorf-stadium.jpg" alt="" width="1800" height="1350">
+    </div>
+    <video id="page-background-video" muted playsinline preload="none" poster="media/dortmund-stadium.jpg"></video>
+    <div class="backdrop-shade"></div>
+  </div>
   <div class="page-shell">
     <header class="masthead">
       <div class="brand"><span class="brand-mark">DF</span><span class="brand-name">Matchday Germany</span></div>
@@ -427,47 +424,6 @@ def main() -> None:
         <div class="stat"><span class="stat-number">{len(matches):02d}</span><span class="stat-label">Ottelua seurannassa</span></div>
         <div class="stat"><span class="stat-number">{len(leagues):02d}</span><span class="stat-label">Sarjatasoa</span></div>
         <div class="stat"><span class="stat-number">24<span style="font-size:.8em">/04</span></span><span class="stat-label">Ottelupäivä · 2027</span></div>
-      </section>
-
-      <section class="atmosphere" aria-labelledby="atmosphere-heading">
-        <div class="atmosphere-heading">
-          <div>
-            <div class="eyebrow">Katsomossa</div>
-            <h2 id="atmosphere-heading">Ottelupäivän tunnelmaa</h2>
-          </div>
-          <p>Seurueen omia stadionkuvia ja -videoita. Videot käynnistyvät vain, kun painat toistoa.</p>
-        </div>
-        <div class="media-grid">
-          <figure class="media-card">
-            <img src="media/dortmund-stadium.jpg" alt="Borussia Dortmundin stadion ja katsomo" width="1800" height="1350" loading="lazy">
-            <figcaption>Dortmund · stadionpäivä</figcaption>
-          </figure>
-          <figure class="media-card">
-            <img src="media/dusseldorf-stadium.jpg" alt="Fortuna Düsseldorfin stadion ja katsomo" width="1800" height="1350" loading="lazy">
-            <figcaption>Düsseldorf · stadionpäivä</figcaption>
-          </figure>
-          <figure class="media-card">
-            <video controls playsinline preload="none" poster="media/dortmund-stadium.jpg" aria-label="Stadiontunnelmaa, video 1">
-              <source src="media/stadium-moment-1.mp4" type="video/mp4">
-              Selain ei tue videon toistoa.
-            </video>
-            <figcaption>Stadiontunnelmaa · video 1</figcaption>
-          </figure>
-          <figure class="media-card">
-            <video controls playsinline preload="none" poster="media/dusseldorf-stadium.jpg" aria-label="Stadiontunnelmaa, video 2">
-              <source src="media/stadium-moment-2.mp4" type="video/mp4">
-              Selain ei tue videon toistoa.
-            </video>
-            <figcaption>Stadiontunnelmaa · video 2</figcaption>
-          </figure>
-          <figure class="media-card">
-            <video controls playsinline preload="none" poster="media/dortmund-stadium.jpg" aria-label="Stadiontunnelmaa, video 3">
-              <source src="media/stadium-moment-3.mp4" type="video/mp4">
-              Selain ei tue videon toistoa.
-            </video>
-            <figcaption>Stadiontunnelmaa · video 3</figcaption>
-          </figure>
-        </div>
       </section>
 
       <section aria-labelledby="fixtures-heading">
@@ -535,6 +491,32 @@ def main() -> None:
     const fixtureCards = Array.from(document.querySelectorAll(".fixture-card"));
     const filterResult = document.getElementById("filter-result");
     const noMatches = document.getElementById("no-matches");
+    const backgroundVideo = document.getElementById("page-background-video");
+    const backgroundVideoSources = {background_videos};
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function playBackgroundClip(index) {{
+      backgroundVideo.src = backgroundVideoSources[index];
+      backgroundVideo.load();
+      backgroundVideo.play().catch((error) => {{
+        backgroundVideo.hidden = true;
+        console.warn("Background video could not start; showing photo background.", error);
+      }});
+    }}
+
+    if (
+      backgroundVideoSources.length &&
+      !reducedMotion.matches &&
+      !navigator.connection?.saveData
+    ) {{
+      let backgroundVideoIndex = 0;
+      backgroundVideo.addEventListener("ended", () => {{
+        backgroundVideoIndex =
+          (backgroundVideoIndex + 1) % backgroundVideoSources.length;
+        playBackgroundClip(backgroundVideoIndex);
+      }});
+      playBackgroundClip(backgroundVideoIndex);
+    }}
 
     function applyFilters() {{
       let visible = 0;

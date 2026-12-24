@@ -33,8 +33,10 @@ monograms in club colors, not official club logos. The league schedule links
 lead to the official competition schedule pages; they are not yet match-specific
 pages for the still-unconfirmed April 2027 fixtures.
 
-The page also includes the supplied stadium photos and compressed MP4 clips.
-Videos do not autoplay and are fetched only when a visitor starts playback.
+The supplied stadium photos form a fixed full-page backdrop. Muted stadium
+videos cycle behind the page content; videos are disabled for reduced-motion
+preferences and data-saving browser connections. Translucent match cards keep
+the text readable over the imagery.
 The league, team, and date filters run in the visitor's browser. The date filter
 uses a confirmed date from `state/state.json` when one exists; otherwise it uses
 the supplied planned date.
