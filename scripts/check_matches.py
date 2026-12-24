@@ -183,6 +183,9 @@ def main() -> None:
         changed_urls = []
         match_errors = []
         urls = [item["club_url"]]
+        fixture_url = item.get("fixture_url")
+        if fixture_url:
+            urls.append(fixture_url)
         if item.get("zweitmarkt_url"):
             urls.append(item["zweitmarkt_url"])
 
@@ -257,10 +260,41 @@ def main() -> None:
             for source in current_sources.values()
             if source.get("checked_local")
         ]
+        fixture_source = current_sources.get(fixture_url, {}) if fixture_url else {}
+        previous_fixture = previous.get("fixture", {})
+        if not fixture_url:
+            fixture_state = {
+                **previous_fixture,
+                "status": "source_missing",
+                "source_url": None,
+                "fixed_date": previous_fixture.get("fixed_date"),
+                "fixed_time": previous_fixture.get("fixed_time"),
+            }
+        elif fixture_source.get("error"):
+            fixture_state = {
+                **previous_fixture,
+                "status": "source_error",
+                "source_url": fixture_url,
+                "checked_local": fixture_source.get("last_attempt_local"),
+            }
+        else:
+            fixture_state = {
+                **previous_fixture,
+                "status": (
+                    "review_update"
+                    if fixture_source.get("changed")
+                    and fixture_source.get("major_notices")
+                    else "monitoring"
+                ),
+                "source_url": fixture_url,
+                "checked_local": fixture_source.get("checked_local"),
+                "candidate_notices": fixture_source.get("major_notices", []),
+            }
         state["matches"][match_id] = {
             **previous,
             "status": status,
             "sources": current_sources,
+            "fixture": fixture_state,
             "last_ok_local": max(successful_checks, default=None),
             "last_alerted_iso": last_alerted,
         }

@@ -21,6 +21,18 @@ The planned fixtures, kickoff times, stadiums, and cities are the values supplie
 for this project. They are displayed in `Europe/Helsinki` time. The monitor does
 not independently verify those schedule details.
 
+## Fixture date/time status and filters
+
+Each match card shows the planned kickoff and an official-confirmation status.
+The page can display confirmed dates from `state/state.json` and the date filter
+uses the confirmed date when one exists; otherwise it filters by the supplied
+planned date. The league, team, and date filters run in the visitor's browser.
+
+`fixture_url` is currently `null` for every match because the supplied links are
+ticket pages, not official fixture schedules. Until verified fixture URLs and a
+match-specific date/time extractor are added, cards correctly remain
+unconfirmed; a page text change alone must not be presented as a fixed kickoff.
+
 ## GitHub setup
 
 1. In the repository, open **Settings → Pages** and set the build/deployment

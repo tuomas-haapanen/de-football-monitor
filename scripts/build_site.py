@@ -32,6 +32,13 @@ def main() -> None:
     changes = state.get("changes_log", [])
     matches = config["matches"]
     leagues = list(dict.fromkeys(item["league"] for item in matches))
+    team_names = sorted(
+        {
+            team
+            for item in matches
+            for team in item["match"].split(" – ", maxsplit=1)
+        }
+    )
     match_date = date.fromisoformat(matches[0]["date"])
     target_start, target_end = config["target_window"].split("..")
     target_start_date = date.fromisoformat(target_start)
@@ -57,15 +64,45 @@ def main() -> None:
     }
 
     cards = []
+    date_states = {}
     for item in matches:
         match_state = state_matches.get(item["id"], {})
         status, status_class = status_labels.get(
             match_state.get("status", "unconfirmed"),
             (match_state.get("status", "Tuntematon tila"), "waiting"),
         )
-        teams = item["match"].split(" – ", maxsplit=1)
-        home, away = teams if len(teams) == 2 else (item["match"], "")
+        match_teams = item["match"].split(" – ", maxsplit=1)
+        home, away = (
+            match_teams if len(match_teams) == 2 else (item["match"], "")
+        )
+        fixture_state = match_state.get("fixture", {})
+        fixed_date = fixture_state.get("fixed_date")
+        fixed_time = fixture_state.get("fixed_time")
+        is_fixed = bool(
+            fixture_state.get("status") == "confirmed"
+            and fixed_date
+            and fixed_time
+        )
+        display_date = fixed_date if is_fixed else item["date"]
+        display_time = fixed_time if is_fixed else item["kickoff"]
+        shown_kickoff = kickoff_label(
+            {**item, "date": display_date, "kickoff": display_time},
+            timezone_name,
+        )
+        fixture_status_labels = {
+            "source_missing": ("OTTELUOHJELMAN LÄHDE PUUTTUU", "waiting"),
+            "source_error": ("OTTELUOHJELMA EI VASTANNUT", "error"),
+            "review_update": ("MAHDOLLINEN MUUTOS · TARKISTA", "changed"),
+            "monitoring": ("LÄHDE SEURANNASSA · EI VAHVISTETTU", "waiting"),
+            "confirmed": ("VAHVISTETTU VIRALLISESTI", "confirmed"),
+        }
+        fixture_label, fixture_class = fixture_status_labels.get(
+            fixture_state.get("status", "source_missing"),
+            ("EI VAHVISTETTU", "waiting"),
+        )
         links = [(item["club_url"], "Virallinen lippusivu")]
+        if item.get("fixture_url"):
+            links.insert(0, (item["fixture_url"], "Virallinen otteluohjelma"))
         if item.get("zweitmarkt_url"):
             links.append((item["zweitmarkt_url"], "Jälleenmyynti"))
 
@@ -117,13 +154,31 @@ def main() -> None:
             "open": "Avoinna",
         }.get(resale_value, resale_value)
         checked = match_state.get("last_ok_local") or "Ei vielä"
+        fixture_notes = fixture_state.get("candidate_notices", [])
+        if fixture_notes:
+            fixture_notes_markup = (
+                '<div class="fixture-notices"><strong>Mahdolliset ottelutiedot:</strong><ul>'
+                + "".join(
+                    f"<li>{esc(notice)}</li>" for notice in fixture_notes[:4]
+                )
+                + "</ul></div>"
+            )
+        else:
+            fixture_notes_markup = ""
+        effective_date = str(display_date)
+        date_states.setdefault(effective_date, set()).add(is_fixed)
+        date_flag = "VAHVISTETTU" if is_fixed else "ALUSTAVA"
         cards.append(
             f"""
-            <article class="{card_class}">
+            <article class="{card_class}"
+              data-league="{esc(item['league'])}"
+              data-home="{esc(home)}"
+              data-away="{esc(away)}"
+              data-date="{esc(effective_date)}">
               <div class="fixture-topline">
                 <span class="league-tag">{esc(item['league'])}</span>
                 {priority_tag}
-                <span class="fixture-time">{esc(kickoff_label(item, timezone_name))}</span>
+                <span class="fixture-time">{date_flag}</span>
               </div>
               <div class="teams">
                 <div class="team-name">{esc(home)}</div>
@@ -133,6 +188,13 @@ def main() -> None:
               <div class="venue">
                 <span class="venue-mark" aria-hidden="true"></span>
                 {esc(item['stadium'])} <span class="venue-city">/ {esc(item['city'])}</span>
+              </div>
+              <div class="date-tracker {fixture_class}">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>{esc(shown_kickoff)}</strong>
+                </div>
+                <span class="fixture-status">{esc(fixture_label)}</span>
               </div>
               <div class="ticket-strip">
                 <div>
@@ -157,12 +219,29 @@ def main() -> None:
               {error_content}
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+                {fixture_notes_markup}
                 {note_content}
                 <div class="source-links">{source_links}</div>
               </details>
             </article>
             """
         )
+
+    league_options = "".join(
+        f'<option value="{esc(league)}">{esc(league)}</option>'
+        for league in leagues
+    )
+    team_options = "".join(
+        f'<option value="{esc(team)}">{esc(team)}</option>'
+        for team in team_names
+    )
+    date_options = "".join(
+        f'<option value="{esc(date_value)}">'
+        f'{date.fromisoformat(date_value):%d.%m.%Y} '
+        f'({"vahvistettu" if states == {True} else "alustava" if states == {False} else "seurattava"})'
+        "</option>"
+        for date_value, states in sorted(date_states.items())
+    )
 
     activity_items = "".join(
         f"<li>{esc(entry)}</li>" for entry in changes[:8]
@@ -261,7 +340,15 @@ def main() -> None:
     .section-heading p {{ margin: 7px 0 0; color: var(--muted); font-size: .83rem; }}
     .league-chips {{ display: flex; gap: 7px; flex-wrap: wrap; justify-content: end; }}
     .league-chip {{ padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; color: #c7c9c0; font-size: .67rem; }}
+    .filters {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; margin: 3px 0 16px; padding: 14px; border: 1px solid var(--line); background: rgba(24, 27, 23, .62); }}
+    .filters label {{ display: grid; gap: 6px; color: var(--muted); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }}
+    .filters select, .filters button {{ min-width: 0; height: 39px; padding: 0 11px; border: 1px solid rgba(235, 239, 222, .2); border-radius: 3px; color: var(--text); background: #10120f; font: inherit; font-size: .76rem; }}
+    .filters select:focus-visible, .filters button:focus-visible {{ outline: 2px solid var(--lime); outline-offset: 2px; }}
+    .filters button {{ color: var(--lime); cursor: pointer; }}
+    .filters button:hover {{ border-color: var(--lime); }}
+    .filter-result {{ grid-column: 1 / -1; color: var(--muted); font-size: .68rem; }}
     .fixture-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }}
+    .fixture-card[hidden] {{ display: none; }}
     .fixture-card {{
       position: relative; min-width: 0; padding: 21px 23px 16px; overflow: hidden;
       background: linear-gradient(145deg, rgba(33, 37, 31, .96), rgba(22, 25, 21, .96));
@@ -286,6 +373,13 @@ def main() -> None:
     .venue {{ display: flex; align-items: center; gap: 8px; min-height: 22px; color: #d2d3cb; font-size: .76rem; }}
     .venue-mark {{ width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid var(--lime); transform: rotate(45deg); }}
     .venue-city {{ color: var(--muted); }}
+    .date-tracker {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 13px; background: rgba(10, 12, 9, .52); border-left: 2px solid #828b70; }}
+    .date-tracker strong {{ display: block; font-size: .88rem; font-variant-numeric: tabular-nums; }}
+    .fixture-status {{ max-width: 46%; color: #aeb1a6; font-size: .57rem; line-height: 1.4; letter-spacing: .08em; text-align: right; }}
+    .date-tracker.confirmed {{ border-color: var(--lime); }}
+    .date-tracker.confirmed .fixture-status {{ color: var(--lime); }}
+    .date-tracker.changed, .date-tracker.error {{ border-color: var(--orange); }}
+    .date-tracker.changed .fixture-status, .date-tracker.error .fixture-status {{ color: #ffad94; }}
     .ticket-strip {{ display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 9px; margin-top: 22px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }}
     .ticket-strip > div {{ min-width: 0; }}
     .micro-label {{ display: block; margin-bottom: 6px; color: #8d9185; font-size: .55rem; letter-spacing: .12em; }}
@@ -303,6 +397,8 @@ def main() -> None:
     .source-details summary:hover {{ color: var(--lime); }}
     .source-details ul {{ margin: 10px 0; padding-left: 17px; color: #d4d5cc; font-size: .73rem; line-height: 1.5; }}
     .source-details li {{ margin: 6px 0; overflow-wrap: anywhere; }}
+    .fixture-notices {{ margin-top: 12px; color: #f3bb91; font-size: .72rem; }}
+    .fixture-notices ul {{ color: #d4d5cc; }}
     .source-url {{ display: block; margin-top: 3px; color: #8b9182; font-size: .62rem; overflow-wrap: anywhere; }}
     .quiet {{ color: var(--muted); font-size: .74rem; line-height: 1.5; }}
     .source-links {{ display: flex; flex-wrap: wrap; gap: 8px 17px; padding: 10px 0 4px; }}
@@ -345,6 +441,8 @@ def main() -> None:
       .stat-label {{ font-size: .55rem; }}
       .section-heading {{ display: block; padding: 39px 0 18px; }}
       .league-chips {{ justify-content: start; margin-top: 14px; }}
+      .filters {{ grid-template-columns: 1fr 1fr; }}
+      .filters button {{ width: 100%; }}
       .fixture-grid {{ grid-template-columns: 1fr; }}
       .fixture-card {{ padding: 19px 19px 15px; }}
       .team-name {{ font-size: 1.48rem; }}
@@ -405,9 +503,32 @@ def main() -> None:
           </div>
           <div class="league-chips" aria-label="Sarjat">{league_tags}</div>
         </div>
+        <div class="filters" role="group" aria-label="Suodata otteluita">
+          <label for="filter-league">Sarja
+            <select id="filter-league">
+              <option value="">Kaikki sarjat</option>
+              {league_options}
+            </select>
+          </label>
+          <label for="filter-team">Joukkue
+            <select id="filter-team">
+              <option value="">Kaikki joukkueet</option>
+              {team_options}
+            </select>
+          </label>
+          <label for="filter-date">Ottelupäivä
+            <select id="filter-date">
+              <option value="">Kaikki päivät</option>
+              {date_options}
+            </select>
+          </label>
+          <button type="button" id="reset-filters">Tyhjennä</button>
+          <span class="filter-result" id="filter-result" aria-live="polite"></span>
+        </div>
         <div class="fixture-grid">
           {''.join(cards)}
         </div>
+        <p class="quiet" id="no-matches" hidden>Suodattimilla ei löytynyt otteluita.</p>
       </section>
 
       <aside class="activity" aria-labelledby="activity-heading">
@@ -420,7 +541,7 @@ def main() -> None:
 
       <aside class="notice">
         <span class="notice-mark" aria-hidden="true">!</span>
-        <p><strong>Tarkista aina lähde.</strong> Seuranta havaitsee sivutekstin muutoksia ja poimii mahdollisia ilmoituksia, mutta muutos ei yksin vahvista lipunmyynnin alkua tai ottelupäivän muutosta.</p>
+        <p><strong>Tarkista aina lähde.</strong> Päivä ja aika näkyvät suunnitelmana, kun ottelukohtaista virallista otteluohjelman lähdettä ei ole yhdistetty. Sivumuutos tai poimittu ilmoitus ei yksin vahvista ottelun uutta aikaa.</p>
       </aside>
     </main>
 
@@ -429,6 +550,46 @@ def main() -> None:
       <span>PÄIVITTÄINEN TARKISTUS · {esc(timezone_name)}</span>
     </footer>
   </div>
+  <script>
+    const filterControls = {{
+      league: document.getElementById("filter-league"),
+      team: document.getElementById("filter-team"),
+      date: document.getElementById("filter-date")
+    }};
+    const fixtureCards = Array.from(document.querySelectorAll(".fixture-card"));
+    const filterResult = document.getElementById("filter-result");
+    const noMatches = document.getElementById("no-matches");
+
+    function applyFilters() {{
+      let visible = 0;
+      fixtureCards.forEach((card) => {{
+        const selectedTeam = filterControls.team.value.toLocaleLowerCase();
+        const teamsMatch = !selectedTeam || [
+          card.dataset.home,
+          card.dataset.away
+        ].some((team) => team.toLocaleLowerCase() === selectedTeam);
+        const matches =
+          (!filterControls.league.value ||
+            card.dataset.league === filterControls.league.value) &&
+          teamsMatch &&
+          (!filterControls.date.value ||
+            card.dataset.date === filterControls.date.value);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }});
+      filterResult.textContent = `${{visible}} / ${{fixtureCards.length}} ottelua`;
+      noMatches.hidden = visible !== 0;
+    }}
+
+    Object.values(filterControls).forEach((control) =>
+      control.addEventListener("change", applyFilters)
+    );
+    document.getElementById("reset-filters").addEventListener("click", () => {{
+      Object.values(filterControls).forEach((control) => {{ control.value = ""; }});
+      applyFilters();
+    }});
+    applyFilters();
+  </script>
 </body>
 </html>
 """

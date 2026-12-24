@@ -88,7 +88,15 @@
     .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: .83rem; }
     .league-chips { display: flex; gap: 7px; flex-wrap: wrap; justify-content: end; }
     .league-chip { padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; color: #c7c9c0; font-size: .67rem; }
+    .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; margin: 3px 0 16px; padding: 14px; border: 1px solid var(--line); background: rgba(24, 27, 23, .62); }
+    .filters label { display: grid; gap: 6px; color: var(--muted); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+    .filters select, .filters button { min-width: 0; height: 39px; padding: 0 11px; border: 1px solid rgba(235, 239, 222, .2); border-radius: 3px; color: var(--text); background: #10120f; font: inherit; font-size: .76rem; }
+    .filters select:focus-visible, .filters button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    .filters button { color: var(--lime); cursor: pointer; }
+    .filters button:hover { border-color: var(--lime); }
+    .filter-result { grid-column: 1 / -1; color: var(--muted); font-size: .68rem; }
     .fixture-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .fixture-card[hidden] { display: none; }
     .fixture-card {
       position: relative; min-width: 0; padding: 21px 23px 16px; overflow: hidden;
       background: linear-gradient(145deg, rgba(33, 37, 31, .96), rgba(22, 25, 21, .96));
@@ -113,6 +121,13 @@
     .venue { display: flex; align-items: center; gap: 8px; min-height: 22px; color: #d2d3cb; font-size: .76rem; }
     .venue-mark { width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid var(--lime); transform: rotate(45deg); }
     .venue-city { color: var(--muted); }
+    .date-tracker { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 13px; background: rgba(10, 12, 9, .52); border-left: 2px solid #828b70; }
+    .date-tracker strong { display: block; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .fixture-status { max-width: 46%; color: #aeb1a6; font-size: .57rem; line-height: 1.4; letter-spacing: .08em; text-align: right; }
+    .date-tracker.confirmed { border-color: var(--lime); }
+    .date-tracker.confirmed .fixture-status { color: var(--lime); }
+    .date-tracker.changed, .date-tracker.error { border-color: var(--orange); }
+    .date-tracker.changed .fixture-status, .date-tracker.error .fixture-status { color: #ffad94; }
     .ticket-strip { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 9px; margin-top: 22px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .ticket-strip > div { min-width: 0; }
     .micro-label { display: block; margin-bottom: 6px; color: #8d9185; font-size: .55rem; letter-spacing: .12em; }
@@ -130,6 +145,8 @@
     .source-details summary:hover { color: var(--lime); }
     .source-details ul { margin: 10px 0; padding-left: 17px; color: #d4d5cc; font-size: .73rem; line-height: 1.5; }
     .source-details li { margin: 6px 0; overflow-wrap: anywhere; }
+    .fixture-notices { margin-top: 12px; color: #f3bb91; font-size: .72rem; }
+    .fixture-notices ul { color: #d4d5cc; }
     .source-url { display: block; margin-top: 3px; color: #8b9182; font-size: .62rem; overflow-wrap: anywhere; }
     .quiet { color: var(--muted); font-size: .74rem; line-height: 1.5; }
     .source-links { display: flex; flex-wrap: wrap; gap: 8px 17px; padding: 10px 0 4px; }
@@ -172,6 +189,8 @@
       .stat-label { font-size: .55rem; }
       .section-heading { display: block; padding: 39px 0 18px; }
       .league-chips { justify-content: start; margin-top: 14px; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters button { width: 100%; }
       .fixture-grid { grid-template-columns: 1fr; }
       .fixture-card { padding: 19px 19px 15px; }
       .team-name { font-size: 1.48rem; }
@@ -232,13 +251,39 @@
           </div>
           <div class="league-chips" aria-label="Sarjat"><span class="league-chip">Bundesliga</span><span class="league-chip">2. Bundesliga</span><span class="league-chip">3. Liga</span></div>
         </div>
+        <div class="filters" role="group" aria-label="Suodata otteluita">
+          <label for="filter-league">Sarja
+            <select id="filter-league">
+              <option value="">Kaikki sarjat</option>
+              <option value="Bundesliga">Bundesliga</option><option value="2. Bundesliga">2. Bundesliga</option><option value="3. Liga">3. Liga</option>
+            </select>
+          </label>
+          <label for="filter-team">Joukkue
+            <select id="filter-team">
+              <option value="">Kaikki joukkueet</option>
+              <option value="1. FC Köln">1. FC Köln</option><option value="1. FC Nürnberg">1. FC Nürnberg</option><option value="1. FC Saarbrücken">1. FC Saarbrücken</option><option value="1. FSV Mainz 05">1. FSV Mainz 05</option><option value="Alemannia Aachen">Alemannia Aachen</option><option value="Borussia Dortmund">Borussia Dortmund</option><option value="Borussia Mönchengladbach">Borussia Mönchengladbach</option><option value="FC Augsburg">FC Augsburg</option><option value="FC Energie Cottbus">FC Energie Cottbus</option><option value="FC Schalke 04">FC Schalke 04</option><option value="FC Viktoria Köln">FC Viktoria Köln</option><option value="FC Würzburger Kickers">FC Würzburger Kickers</option><option value="Fortuna Düsseldorf">Fortuna Düsseldorf</option><option value="MSV Duisburg">MSV Duisburg</option><option value="RB Leipzig">RB Leipzig</option><option value="SC Fortuna Köln">SC Fortuna Köln</option><option value="SC Paderborn 07">SC Paderborn 07</option><option value="SG Sonnenhof Großaspach">SG Sonnenhof Großaspach</option><option value="VfL Bochum 1848">VfL Bochum 1848</option><option value="VfL Osnabrück">VfL Osnabrück</option>
+            </select>
+          </label>
+          <label for="filter-date">Ottelupäivä
+            <select id="filter-date">
+              <option value="">Kaikki päivät</option>
+              <option value="2027-04-24">24.04.2027 (alustava)</option>
+            </select>
+          </label>
+          <button type="button" id="reset-filters">Tyhjennä</button>
+          <span class="filter-result" id="filter-result" aria-live="polite"></span>
+        </div>
         <div class="fixture-grid">
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="Bundesliga"
+              data-home="1. FC Köln"
+              data-away="1. FSV Mainz 05"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
 
-                <span class="fixture-time">24.04.2027 13:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">1. FC Köln</div>
@@ -249,6 +294,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 RheinEnergieStadion <span class="venue-city">/ Köln</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 13:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -272,16 +324,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://fc.de/service/stadionerlebnis/ticketing" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card featured">
+            <article class="fixture-card featured"
+              data-league="Bundesliga"
+              data-home="Borussia Dortmund"
+              data-away="RB Leipzig"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
                 <span class="priority-tag">ERITYISSEURANTA</span>
-                <span class="fixture-time">24.04.2027 13:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">Borussia Dortmund</div>
@@ -292,6 +349,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Signal Iduna Park <span class="venue-city">/ Dortmund</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 13:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -315,16 +379,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://www.bvb.de/de/de/tickets.html" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a><a href="https://www.bvb.de/de/de/tickets/ticket-informationen/zweitmarkt.html" target="_blank" rel="noopener noreferrer">Jälleenmyynti <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="Bundesliga"
+              data-home="Borussia Mönchengladbach"
+              data-away="FC Schalke 04"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
 
-                <span class="fixture-time">24.04.2027 13:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">Borussia Mönchengladbach</div>
@@ -335,6 +404,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Borussia-Park <span class="venue-city">/ Mönchengladbach</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 13:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -358,16 +434,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://www.borussia.de/tickets" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="Bundesliga"
+              data-home="SC Paderborn 07"
+              data-away="FC Augsburg"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">Bundesliga</span>
 
-                <span class="fixture-time">24.04.2027 13:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">SC Paderborn 07</div>
@@ -378,6 +459,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Home Deluxe Arena <span class="venue-city">/ Paderborn</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 13:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -401,16 +489,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://www.scp07.de/Tickets-kaufen/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="2. Bundesliga"
+              data-home="VfL Bochum 1848"
+              data-away="1. FC Nürnberg"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">2. Bundesliga</span>
 
-                <span class="fixture-time">24.04.2027 13:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">VfL Bochum 1848</div>
@@ -421,6 +514,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Ruhrstadion <span class="venue-city">/ Bochum</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 13:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -444,16 +544,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://www.vfl-bochum.de/shop-tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="2. Bundesliga"
+              data-home="VfL Osnabrück"
+              data-away="FC Energie Cottbus"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">2. Bundesliga</span>
 
-                <span class="fixture-time">24.04.2027 13:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">VfL Osnabrück</div>
@@ -464,6 +569,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Bremer Brücke <span class="venue-city">/ Osnabrück</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 13:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -487,16 +599,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://www.vfl.de/tickets" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="3. Liga"
+              data-home="Fortuna Düsseldorf"
+              data-away="FC Würzburger Kickers"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
 
-                <span class="fixture-time">24.04.2027 15:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">Fortuna Düsseldorf</div>
@@ -507,6 +624,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 MERKUR SPIEL-ARENA <span class="venue-city">/ Düsseldorf</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 15:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -530,16 +654,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://tickets.f95.de/f95/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="3. Liga"
+              data-home="MSV Duisburg"
+              data-away="SG Sonnenhof Großaspach"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
 
-                <span class="fixture-time">24.04.2027 15:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">MSV Duisburg</div>
@@ -550,6 +679,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 MSV-Arena <span class="venue-city">/ Duisburg</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 15:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -573,16 +709,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://www.msv-duisburg.de/aktuelles/tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="3. Liga"
+              data-home="SC Fortuna Köln"
+              data-away="FC Viktoria Köln"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
 
-                <span class="fixture-time">24.04.2027 15:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">SC Fortuna Köln</div>
@@ -593,6 +734,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Südstadion <span class="venue-city">/ Köln</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 15:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -616,16 +764,21 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://tickets.fortuna-koeln.de/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
-            <article class="fixture-card">
+            <article class="fixture-card"
+              data-league="3. Liga"
+              data-home="Alemannia Aachen"
+              data-away="1. FC Saarbrücken"
+              data-date="2027-04-24">
               <div class="fixture-topline">
                 <span class="league-tag">3. Liga</span>
 
-                <span class="fixture-time">24.04.2027 15:00 EEST</span>
+                <span class="fixture-time">ALUSTAVA</span>
               </div>
               <div class="teams">
                 <div class="team-name">Alemannia Aachen</div>
@@ -636,6 +789,13 @@
                 <span class="venue-mark" aria-hidden="true"></span>
                 Tivoli <span class="venue-city">/ Aachen</span>
               </div>
+              <div class="date-tracker waiting">
+                <div>
+                  <span class="micro-label">OTTELUPÄIVÄ · ALKAMISAIKA</span>
+                  <strong>24.04.2027 15:00 EEST</strong>
+                </div>
+                <span class="fixture-status">OTTELUOHJELMAN LÄHDE PUUTTUU</span>
+              </div>
               <div class="ticket-strip">
                 <div>
                   <span class="micro-label">ENNAKKOMYYNTI</span>
@@ -659,12 +819,14 @@
 
               <details class="source-details">
                 <summary>Havainnot ja viralliset linkit</summary>
+
                 <p class="quiet">Ei vielä poimittuja lippu- tai aikatauluilmoituksia.</p>
                 <div class="source-links"><a href="https://www.alemannia-aachen.de/tivoli/tickets/" target="_blank" rel="noopener noreferrer">Virallinen lippusivu <span aria-hidden="true">↗</span></a></div>
               </details>
             </article>
 
         </div>
+        <p class="quiet" id="no-matches" hidden>Suodattimilla ei löytynyt otteluita.</p>
       </section>
 
       <aside class="activity" aria-labelledby="activity-heading">
@@ -677,7 +839,7 @@
 
       <aside class="notice">
         <span class="notice-mark" aria-hidden="true">!</span>
-        <p><strong>Tarkista aina lähde.</strong> Seuranta havaitsee sivutekstin muutoksia ja poimii mahdollisia ilmoituksia, mutta muutos ei yksin vahvista lipunmyynnin alkua tai ottelupäivän muutosta.</p>
+        <p><strong>Tarkista aina lähde.</strong> Päivä ja aika näkyvät suunnitelmana, kun ottelukohtaista virallista otteluohjelman lähdettä ei ole yhdistetty. Sivumuutos tai poimittu ilmoitus ei yksin vahvista ottelun uutta aikaa.</p>
       </aside>
     </main>
 
@@ -686,5 +848,45 @@
       <span>PÄIVITTÄINEN TARKISTUS · Europe/Helsinki</span>
     </footer>
   </div>
+  <script>
+    const filterControls = {
+      league: document.getElementById("filter-league"),
+      team: document.getElementById("filter-team"),
+      date: document.getElementById("filter-date")
+    };
+    const fixtureCards = Array.from(document.querySelectorAll(".fixture-card"));
+    const filterResult = document.getElementById("filter-result");
+    const noMatches = document.getElementById("no-matches");
+
+    function applyFilters() {
+      let visible = 0;
+      fixtureCards.forEach((card) => {
+        const selectedTeam = filterControls.team.value.toLocaleLowerCase();
+        const teamsMatch = !selectedTeam || [
+          card.dataset.home,
+          card.dataset.away
+        ].some((team) => team.toLocaleLowerCase() === selectedTeam);
+        const matches =
+          (!filterControls.league.value ||
+            card.dataset.league === filterControls.league.value) &&
+          teamsMatch &&
+          (!filterControls.date.value ||
+            card.dataset.date === filterControls.date.value);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      filterResult.textContent = `${visible} / ${fixtureCards.length} ottelua`;
+      noMatches.hidden = visible !== 0;
+    }
+
+    Object.values(filterControls).forEach((control) =>
+      control.addEventListener("change", applyFilters)
+    );
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      Object.values(filterControls).forEach((control) => { control.value = ""; });
+      applyFilters();
+    });
+    applyFilters();
+  </script>
 </body>
 </html>

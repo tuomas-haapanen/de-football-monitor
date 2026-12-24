@@ -10,6 +10,10 @@ from scripts.check_matches import (
     now_local_str,
     send_email,
 )
+from scripts.build_site import main as build_site
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class MonitorTests(unittest.TestCase):
@@ -83,6 +87,15 @@ class MonitorTests(unittest.TestCase):
         )
         server.starttls.assert_called_once()
         server.send_message.assert_called_once()
+
+    def test_generated_page_has_league_team_and_date_filters(self) -> None:
+        build_site()
+        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+
+        self.assertIn('id="filter-league"', page)
+        self.assertIn('id="filter-team"', page)
+        self.assertIn('id="filter-date"', page)
+        self.assertEqual(page.count('class="fixture-card'), 10)
 
 
 if __name__ == "__main__":
