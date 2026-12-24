@@ -1,6 +1,7 @@
 {
-  "last_checked_local": "2026-12-24 09:10 EET",
+  "last_checked_local": "2026-12-24 15:55 EET",
   "changes_log": [
+    "2026-12-24 15:55 EET — Fortuna Düsseldorf – FC Würzburger Kickers: official page content changed; check the linked source.",
     "2026-12-24 08:56 EET — Borussia Dortmund – RB Leipzig: official page content changed; check the linked source.",
     "2026-12-24 08:06 EET — Borussia Dortmund – RB Leipzig: official page content changed; check the linked source."
   ],
@@ -10,7 +11,7 @@
       "sources": {
         "https://fc.de/service/stadionerlebnis/ticketing": {
           "hash": "c8549fe7d989df08318c180267f15f54a7ff19d72f4825b7bd56760cd9524ffb",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -39,7 +40,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -52,7 +53,7 @@
       "sources": {
         "https://www.bvb.de/de/de/tickets.html": {
           "hash": "c30b0119dffc66ac7b671a8c4f026310961b06806a88a08331d5466f05a9fcac",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -78,7 +79,7 @@
         },
         "https://www.bvb.de/de/de/tickets/ticket-informationen/zweitmarkt.html": {
           "hash": "1dfb0eb9450e3c3b74c560371761d9ff6106022fcc73e60ca3d9d4d92094b438",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -99,7 +100,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": "2026-12-24T06:06:42.273869+00:00",
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -112,7 +113,7 @@
       "sources": {
         "https://www.borussia.de/tickets": {
           "hash": "24a5ba77fe389aa6b3fa3e4b8a9dc6a650845365f34b6b2bf1acfd82c9ee6e2a",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -126,7 +127,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -139,7 +140,7 @@
       "sources": {
         "https://www.scp07.de/Tickets-kaufen/": {
           "hash": "87a3de81e08531bedef41c9dba775286f30983e4be8565f36145e93af86743dc",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -163,7 +164,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -176,7 +177,7 @@
       "sources": {
         "https://www.vfl-bochum.de/shop-tickets/": {
           "hash": "8471212214107169365ab1d10e8f9d2efb52249dcd4d5c88808d09d50420bdc5",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -197,7 +198,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -210,7 +211,7 @@
       "sources": {
         "https://www.vfl.de/tickets": {
           "hash": "a90a002b8c02eaf2e02a2dfb193e4bb86c7b522e8041494944cf158ec7a84dec",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -240,7 +241,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -249,12 +250,12 @@
       }
     },
     "f95-wue": {
-      "status": "monitoring",
+      "status": "source_changed",
       "sources": {
         "https://tickets.f95.de/f95/": {
-          "hash": "3a9a6a87a7c394be0d047c1e529afed206f97a8b737ae9453914996de0517c4b",
-          "checked_local": "2026-12-24 09:10 EET",
-          "changed": false,
+          "hash": "1f714c0b7573ef5b335f4c0c3af2efee910e32917e8723d582bdde7222cb6ec1",
+          "checked_local": "2026-12-24 15:55 EET",
+          "changed": true,
           "error": null,
           "signals": [
             "Offizieller Ticketshop - Fortuna Düsseldorf 1895 e.V. - Home Zum Inhalt springen Homepage Mitglieder Shop Tickets Bewerbungsplattform 0 / € 0,00 Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung",
@@ -263,8 +264,8 @@
             "enschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinder",
             "elde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkar",
             "eimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtst",
-            "Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden Zum Login Registrieren Passwort vergessen Vor Zurück System.Collections.Generic.List`1[System.Object]?.Count Im Mitglieder-VVK! Fortuna Düsseldo",
-            "enschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden Zum Login Registrieren Passwort vergessen Vor Zurück System.Collections.Generic.List`1[System.Object]?.Count Im Mitglieder-VVK! Fortuna Düsseldorf SV Waldhof Mannheim Im Mi"
+            "Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden Zum Login Registrieren Passwort vergessen Vor Zurück System.Collections.Generic.List`1[System.Object]?.Count Im freien VVK! Fortuna Düsseldorf S",
+            "enschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden Zum Login Registrieren Passwort vergessen Vor Zurück System.Collections.Generic.List`1[System.Object]?.Count Im freien VVK! Fortuna Düsseldorf SV Waldhof Mannheim Im freien"
           ],
           "major_notices": []
         }
@@ -273,8 +274,8 @@
       "limit": null,
       "price_range": null,
       "zweitmarkt": "unknown",
-      "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_alerted_iso": "2026-12-24T13:55:58.021412+00:00",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -287,7 +288,7 @@
       "sources": {
         "https://www.msv-duisburg.de/aktuelles/tickets/": {
           "hash": "fb53f596ab972d42078ed7c3bb3dd037f8012391e490532bc4d38ea377a7ed98",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -310,7 +311,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -323,7 +324,7 @@
       "sources": {
         "https://tickets.fortuna-koeln.de/": {
           "hash": "2e53c2cdee1967a7f8ab048de30d7259d719a281c740b7e8d1b3970d7ce6d689",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -337,7 +338,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
@@ -350,7 +351,7 @@
       "sources": {
         "https://www.alemannia-aachen.de/tivoli/tickets/": {
           "hash": "b73dca9190e32f399b9c6d8b9b577e1d784f1a71c8bac79c3c11c5f8c9dc8dbc",
-          "checked_local": "2026-12-24 09:10 EET",
+          "checked_local": "2026-12-24 15:55 EET",
           "changed": false,
           "error": null,
           "signals": [
@@ -377,7 +378,7 @@
       "price_range": null,
       "zweitmarkt": "unknown",
       "last_alerted_iso": null,
-      "last_ok_local": "2026-12-24 09:10 EET",
+      "last_ok_local": "2026-12-24 15:55 EET",
       "fixture": {
         "status": "source_missing",
         "source_url": null,
