@@ -1,0 +1,16 @@
+{
+  "last_checked_local": null,
+  "changes_log": [],
+  "matches": {
+    "koeln-mainz": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "bvb-rbl": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "bmg-s04": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "scp-fca": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "boc-fcn": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "osn-fce": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "f95-wue": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "msv-sga": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "fkoeln-vkoeln": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
+    "aac-fcs": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null }
+  }
+}

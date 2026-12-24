@@ -1,0 +1,128 @@
+{
+  "timezone": "Europe/Helsinki",
+  "cooldown_hours": 24,
+  "target_window": "2027-04-23..2027-04-25",
+  "matches": [
+    {
+      "id": "koeln-mainz",
+      "match": "1. FC Köln – 1. FSV Mainz 05",
+      "league": "Bundesliga",
+      "date": "2027-04-24",
+      "kickoff": "13:00",
+      "stadium": "RheinEnergieStadion",
+      "city": "Köln",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://fc.de/service/stadionerlebnis/ticketing",
+      "priority": "normal"
+    },
+    {
+      "id": "bvb-rbl",
+      "match": "Borussia Dortmund – RB Leipzig",
+      "league": "Bundesliga",
+      "date": "2027-04-24",
+      "kickoff": "13:00",
+      "stadium": "Signal Iduna Park",
+      "city": "Dortmund",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://www.bvb.de/de/de/tickets.html",
+      "zweitmarkt_url": "https://www.bvb.de/de/de/tickets/ticket-informationen/zweitmarkt.html",
+      "priority": "high"
+    },
+    {
+      "id": "bmg-s04",
+      "match": "Borussia Mönchengladbach – FC Schalke 04",
+      "league": "Bundesliga",
+      "date": "2027-04-24",
+      "kickoff": "13:00",
+      "stadium": "Borussia-Park",
+      "city": "Mönchengladbach",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://www.borussia.de/tickets",
+      "priority": "normal"
+    },
+    {
+      "id": "scp-fca",
+      "match": "SC Paderborn 07 – FC Augsburg",
+      "league": "Bundesliga",
+      "date": "2027-04-24",
+      "kickoff": "13:00",
+      "stadium": "Home Deluxe Arena",
+      "city": "Paderborn",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://www.scp07.de/Tickets-kaufen/",
+      "priority": "normal"
+    },
+    {
+      "id": "boc-fcn",
+      "match": "VfL Bochum 1848 – 1. FC Nürnberg",
+      "league": "2. Bundesliga",
+      "date": "2027-04-24",
+      "kickoff": "13:00",
+      "stadium": "Ruhrstadion",
+      "city": "Bochum",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://www.vfl-bochum.de/shop-tickets/",
+      "priority": "normal"
+    },
+    {
+      "id": "osn-fce",
+      "match": "VfL Osnabrück – FC Energie Cottbus",
+      "league": "2. Bundesliga",
+      "date": "2027-04-24",
+      "kickoff": "13:00",
+      "stadium": "Bremer Brücke",
+      "city": "Osnabrück",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://www.vfl.de/tickets",
+      "priority": "normal"
+    },
+    {
+      "id": "f95-wue",
+      "match": "Fortuna Düsseldorf – FC Würzburger Kickers",
+      "league": "3. Liga",
+      "date": "2027-04-24",
+      "kickoff": "15:00",
+      "stadium": "MERKUR SPIEL-ARENA",
+      "city": "Düsseldorf",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://tickets.f95.de/f95/",
+      "priority": "normal"
+    },
+    {
+      "id": "msv-sga",
+      "match": "MSV Duisburg – SG Sonnenhof Großaspach",
+      "league": "3. Liga",
+      "date": "2027-04-24",
+      "kickoff": "15:00",
+      "stadium": "MSV-Arena",
+      "city": "Duisburg",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://www.msv-duisburg.de/aktuelles/tickets/",
+      "priority": "normal"
+    },
+    {
+      "id": "fkoeln-vkoeln",
+      "match": "SC Fortuna Köln – FC Viktoria Köln",
+      "league": "3. Liga",
+      "date": "2027-04-24",
+      "kickoff": "15:00",
+      "stadium": "Südstadion",
+      "city": "Köln",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://tickets.fortuna-koeln.de/",
+      "priority": "normal"
+    },
+    {
+      "id": "aac-fcs",
+      "match": "Alemannia Aachen – 1. FC Saarbrücken",
+      "league": "3. Liga",
+      "date": "2027-04-24",
+      "kickoff": "15:00",
+      "stadium": "Tivoli",
+      "city": "Aachen",
+      "monitor_window": "2027-04-22..2027-04-26",
+      "club_url": "https://www.alemannia-aachen.de/tivoli/tickets/",
+      "priority": "normal"
+    }
+  ]
+}
