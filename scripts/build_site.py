@@ -31,6 +31,7 @@ def main() -> None:
     last_checked = state.get("last_checked_local")
     changes = state.get("changes_log", [])
     matches = config["matches"]
+    league_resources = config.get("league_resources", {})
     leagues = list(dict.fromkeys(item["league"] for item in matches))
     team_names = sorted(
         {
@@ -77,17 +78,31 @@ def main() -> None:
             {**item, "date": display_date, "kickoff": display_time},
             timezone_name,
         )
+        league_info = league_resources.get(item["league"], {})
+        league_mark = league_info.get("mark", item["league"])
         links = [(item["club_url"], "Virallinen lippusivu")]
         if item.get("fixture_url"):
             links.insert(0, (item["fixture_url"], "Virallinen otteluohjelma"))
         if item.get("zweitmarkt_url"):
             links.append((item["zweitmarkt_url"], "Jälleenmyynti"))
+        if league_info.get("fixtures_url"):
+            links.append((league_info["fixtures_url"], "Sarjan otteluohjelma"))
 
         source_links = "".join(
             f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
             f"{esc(label)} <span aria-hidden=\"true\">↗</span></a>"
             for url, label in links
         )
+        presale = match_state.get("vvk_start") or "Ei vahvistettu"
+        ticket_limit = match_state.get("limit") or "Ei vahvistettu"
+        resale = match_state.get("zweitmarkt") or "unknown"
+        resale_labels = {
+            "unknown": "Ei vahvistettu",
+            "unconfirmed": "Ei vahvistettu",
+            "closed": "Suljettu",
+            "open": "Avoinna",
+        }
+        resale = resale_labels.get(str(resale).lower(), resale)
         card_class = "fixture-card"
         effective_date = str(display_date)
         date_states.setdefault(effective_date, set()).add(is_fixed)
@@ -99,7 +114,10 @@ def main() -> None:
               data-away="{esc(away)}"
               data-date="{esc(effective_date)}">
               <div class="fixture-topline">
-                <span class="league-tag">{esc(item['league'])}</span>
+                <span class="league-identity">
+                  <span class="league-mark" aria-hidden="true">{esc(league_mark)}</span>
+                  <span class="league-tag">{esc(item['league'])}</span>
+                </span>
                 <span class="fixture-time">{esc(shown_kickoff)}</span>
               </div>
               <div class="teams">
@@ -111,6 +129,11 @@ def main() -> None:
                 <span class="venue-mark" aria-hidden="true"></span>
                 {esc(item['stadium'])} <span class="venue-city">/ {esc(item['city'])}</span>
               </div>
+              <dl class="ticket-strip">
+                <div><dt>Ennakkomyynti</dt><dd>{esc(presale)}</dd></div>
+                <div><dt>Lippukiintiö</dt><dd>{esc(ticket_limit)}</dd></div>
+                <div><dt>Jälleenmyynti</dt><dd>{esc(resale)}</dd></div>
+              </dl>
               <div class="source-links">{source_links}</div>
             </article>
             """
@@ -246,6 +269,8 @@ def main() -> None:
     }}
     .fixture-card:hover {{ transform: translateY(-3px); border-color: rgba(211, 243, 107, .44); }}
     .fixture-topline {{ display: flex; align-items: center; gap: 8px; min-height: 24px; padding-right: 56px; }}
+    .league-identity {{ display: inline-flex; align-items: center; gap: 8px; min-width: 0; }}
+    .league-mark {{ display: inline-grid; min-width: 34px; height: 27px; place-items: center; padding: 0 5px; border: 1px solid rgba(211, 243, 107, .55); color: var(--lime); font-size: .55rem; font-weight: 900; letter-spacing: -.03em; }}
     .league-tag {{ color: var(--lime); font-size: .65rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }}
     .fixture-time {{ margin-left: auto; color: #c6c8bd; font-size: .69rem; font-variant-numeric: tabular-nums; white-space: nowrap; }}
     .teams {{ display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 9px; align-items: center; margin: 28px 0 18px; }}
@@ -256,9 +281,22 @@ def main() -> None:
     .venue-mark {{ width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid var(--lime); transform: rotate(45deg); }}
     .venue-city {{ color: var(--muted); }}
     .quiet {{ color: var(--muted); font-size: .74rem; line-height: 1.5; }}
+    .ticket-strip {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; }}
+    .ticket-strip > div {{ min-width: 0; padding: 10px 11px; background: rgba(12, 14, 11, .42); border: 1px solid var(--line); }}
+    .ticket-strip dt {{ color: var(--muted); font-size: .57rem; line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; }}
+    .ticket-strip dd {{ margin: 5px 0 0; color: var(--text); font-size: .72rem; line-height: 1.35; overflow-wrap: anywhere; }}
     .source-links {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); }}
     .source-links a {{ display: inline-flex; min-height: 38px; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid rgba(211, 243, 107, .28); border-radius: 3px; color: var(--lime); font-size: .7rem; text-decoration: none; }}
     .source-links a:hover {{ text-decoration: underline; }}
+    .atmosphere {{ margin: 46px 0 7px; }}
+    .atmosphere-heading {{ display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 17px; }}
+    .atmosphere-heading h2 {{ margin: 6px 0 0; font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.055em; }}
+    .atmosphere-heading p {{ max-width: 360px; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }}
+    .media-grid {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }}
+    .media-card {{ min-width: 0; margin: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }}
+    .media-card img, .media-card video {{ display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #080908; }}
+    .media-card video {{ object-fit: contain; }}
+    .media-card figcaption {{ min-height: 43px; padding: 10px 11px; color: #d3d4ca; font-size: .65rem; line-height: 1.4; }}
     .activity {{ display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; margin: 42px 0 0; padding: 23px; border: 1px solid var(--line); background: rgba(24, 27, 23, .62); }}
     .activity h2 {{ margin: 0; font-size: 1rem; letter-spacing: -.02em; }}
     .activity-intro {{ margin-top: 7px; color: var(--muted); font-size: .7rem; line-height: 1.5; }}
@@ -274,6 +312,7 @@ def main() -> None:
       .hero {{ grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; padding: 65px 0 52px; }}
       .fixture-grid {{ gap: 10px; }}
       .fixture-card {{ padding: 18px 17px 14px; }}
+      .media-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
       .activity {{ grid-template-columns: 180px minmax(0, 1fr); }}
     }}
     @media (max-width: 650px) {{
@@ -301,6 +340,15 @@ def main() -> None:
       .fixture-grid {{ grid-template-columns: 1fr; }}
       .fixture-card {{ padding: 19px 19px 15px; }}
       .team-name {{ font-size: 1.48rem; }}
+      .ticket-strip {{ gap: 6px; }}
+      .ticket-strip > div {{ padding: 9px 8px; }}
+      .ticket-strip dt {{ font-size: .54rem; }}
+      .ticket-strip dd {{ font-size: .68rem; }}
+      .atmosphere {{ margin-top: 34px; }}
+      .atmosphere-heading {{ display: block; }}
+      .atmosphere-heading p {{ margin-top: 8px; }}
+      .media-grid {{ grid-template-columns: 1fr 1fr; }}
+      .media-card figcaption {{ min-height: 39px; }}
       .activity {{ grid-template-columns: 1fr; gap: 15px; margin-top: 29px; padding: 18px; }}
       footer {{ display: block; margin-top: 34px; }}
       footer span {{ display: block; }}
@@ -346,12 +394,53 @@ def main() -> None:
         <div class="stat"><span class="stat-number">24<span style="font-size:.8em">/04</span></span><span class="stat-label">Ottelupäivä · 2027</span></div>
       </section>
 
+      <section class="atmosphere" aria-labelledby="atmosphere-heading">
+        <div class="atmosphere-heading">
+          <div>
+            <div class="eyebrow">Katsomossa</div>
+            <h2 id="atmosphere-heading">Ottelupäivän tunnelmaa</h2>
+          </div>
+          <p>Seurueen omia stadionkuvia ja -videoita. Videot käynnistyvät vain, kun painat toistoa.</p>
+        </div>
+        <div class="media-grid">
+          <figure class="media-card">
+            <img src="media/dortmund-stadium.jpg" alt="Borussia Dortmundin stadion ja katsomo" width="1800" height="1350" loading="lazy">
+            <figcaption>Dortmund · stadionpäivä</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="media/dusseldorf-stadium.jpg" alt="Fortuna Düsseldorfin stadion ja katsomo" width="1800" height="1350" loading="lazy">
+            <figcaption>Düsseldorf · stadionpäivä</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls playsinline preload="none" poster="media/dortmund-stadium.jpg" aria-label="Stadiontunnelmaa, video 1">
+              <source src="media/stadium-moment-1.mp4" type="video/mp4">
+              Selain ei tue videon toistoa.
+            </video>
+            <figcaption>Stadiontunnelmaa · video 1</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls playsinline preload="none" poster="media/dusseldorf-stadium.jpg" aria-label="Stadiontunnelmaa, video 2">
+              <source src="media/stadium-moment-2.mp4" type="video/mp4">
+              Selain ei tue videon toistoa.
+            </video>
+            <figcaption>Stadiontunnelmaa · video 2</figcaption>
+          </figure>
+          <figure class="media-card">
+            <video controls playsinline preload="none" poster="media/dortmund-stadium.jpg" aria-label="Stadiontunnelmaa, video 3">
+              <source src="media/stadium-moment-3.mp4" type="video/mp4">
+              Selain ei tue videon toistoa.
+            </video>
+            <figcaption>Stadiontunnelmaa · video 3</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section aria-labelledby="fixtures-heading">
         <div class="section-heading">
           <div>
             <div class="eyebrow">Otteluohjelma / {esc(target_window)}</div>
             <h2 id="fixtures-heading">Viikonlopun ottelut</h2>
-            <p>Kickoff-ajat näytetään Helsingin paikallisajassa.</p>
+            <p>Sarjalinkit avaavat viralliset otteluohjelmat; ottelukohtaiset 2027-ajat odottavat vahvistusta. Kickoff-ajat näytetään Helsingin ajassa.</p>
           </div>
           <div class="league-chips" aria-label="Sarjat">{league_tags}</div>
         </div>

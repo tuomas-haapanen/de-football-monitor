@@ -23,12 +23,20 @@ not independently verify those schedule details.
 
 ## Fixture date/time status and filters
 
-Each match card is intentionally kept simple: league, teams, planned kickoff,
-stadium/city, and direct official links. The league, team, and date filters run
-in the visitor's browser. The date filter uses a confirmed date from
-`state/state.json` when one exists; otherwise it uses the supplied planned date.
-The tracker can still monitor sources and send alerts without displaying extra
-ticket and status panels in each card.
+Each match card shows the league, teams, planned kickoff, stadium/city, the
+presale start, ticket limit, resale status, and direct links to club ticketing
+and league schedule pages. Ticket fields display “Ei vahvistettu” until their
+values are entered in `state/state.json`; the monitor detects source changes
+but does not automatically extract those values. The league marks are
+locally-rendered labels, not official league artwork. The league schedule links
+lead to the official competition schedule pages; they are not yet match-specific
+pages for the still-unconfirmed April 2027 fixtures.
+
+The page also includes the supplied stadium photos and compressed MP4 clips.
+Videos do not autoplay and are fetched only when a visitor starts playback.
+The league, team, and date filters run in the visitor's browser. The date filter
+uses a confirmed date from `state/state.json` when one exists; otherwise it uses
+the supplied planned date.
 
 `fixture_url` is currently `null` for every match because the supplied links are
 ticket pages, not official fixture schedules. Until verified fixture URLs and a

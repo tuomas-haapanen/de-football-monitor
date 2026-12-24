@@ -2,6 +2,20 @@
   "timezone": "Europe/Helsinki",
   "cooldown_hours": 24,
   "target_window": "2027-04-23..2027-04-25",
+  "league_resources": {
+    "Bundesliga": {
+      "fixtures_url": "https://www.bundesliga.com/en/bundesliga/matchday",
+      "mark": "BL"
+    },
+    "2. Bundesliga": {
+      "fixtures_url": "https://www.bundesliga.com/en/2bundesliga/matchday",
+      "mark": "2.BL"
+    },
+    "3. Liga": {
+      "fixtures_url": "https://www.dfb.de/3-liga/spieltag",
+      "mark": "3.L"
+    }
+  },
   "matches": [
     {
       "id": "koeln-mainz",
