@@ -1,16 +1,326 @@
 {
-  "last_checked_local": null,
+  "last_checked_local": "2026-12-24 07:50 EET",
   "changes_log": [],
   "matches": {
-    "koeln-mainz": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "bvb-rbl": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "bmg-s04": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "scp-fca": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "boc-fcn": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "osn-fce": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "f95-wue": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "msv-sga": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "fkoeln-vkoeln": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null },
-    "aac-fcs": { "status": "unconfirmed", "sources": {}, "vvk_start": null, "limit": null, "price_range": null, "zweitmarkt": "unknown", "last_alerted_iso": null }
+    "koeln-mainz": {
+      "status": "monitoring",
+      "sources": {
+        "https://fc.de/service/stadionerlebnis/ticketing": {
+          "hash": "c8549fe7d989df08318c180267f15f54a7ff19d72f4825b7bd56760cd9524ffb",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Tickets | 1. FC KÃ¶ln FC.de Fanshop Werde FC Ticketshop Aktuelles Mannschaften Club Service Fans FC.de Fanshop Werde FC Ticketshop de Tickets Sie sind hier: Startseite î Service î Sta",
+            "p Werde FC Ticketshop Aktuelles Mannschaften Club Service Fans FC.de Fanshop Werde FC Ticketshop de Tickets Sie sind hier: Startseite î Service î Stadionerlebnis Tickets î Stadionerlebnis Tageskarten Tageskarten Dauerkarten Dauerkarten Hospitality Hospitality FC-Frauen, U21 & U19",
+            "de Fanshop Werde FC Ticketshop de Tickets Sie sind hier: Startseite î Service î Stadionerlebnis Tickets î Stadionerlebnis Tageskarten Tageskarten Dauerkarten Dauerkarten Hospitality Hospitality FC-Frauen, U21 & U19 FC-Frauen, U21 & U19 Alle Preise im Ãberblick Alle Preise im Ãbe",
+            "lÃ¤uft sich auf zehn Prozent der GesamtkapazitÃ¤t (Sitz- und StehplÃ¤tze) und liegt somit bei 5.000 Tickets. Nach Abzug vertraglicher, verpflichtender und sonstiger Kontingente stehen rund 15.000 Tageskarten fÃ¼r den Verkauf zur VerfÃ¼gung. Mit Beginn des jeweiligen VerkaufsstartsÂ kÃ¶n",
+            "ageskarten fÃ¼r den Verkauf zur VerfÃ¼gung. Mit Beginn des jeweiligen VerkaufsstartsÂ kÃ¶nnen diese Karten im Ticketshop erworben werden. Sofern nicht das gesamte Gastkontingent abgerufen und keine Sicherheitsbedenken bestehen, kÃ¶nnen Gasttickets auch an Heimfans vergeben werden. Aufg",
+            "kets auch an Heimfans vergeben werden. Aufgrund dessen kann die Anzahl der zur VerfÃ¼gung stehenden Tickets variieren. Wie erhalte ich Tickets fÃ¼r die Heimspiele? FÃ¼r jedes Heimspiel bestimmt der FC einen eigenenÂ Vorverkaufstermin â exklusiv fÃ¼r Mitglieder. Dieser wird rechtzeitig",
+            "en. Aufgrund dessen kann die Anzahl der zur VerfÃ¼gung stehenden Tickets variieren. Wie erhalte ich Tickets fÃ¼r die Heimspiele? FÃ¼r jedes Heimspiel bestimmt der FC einen eigenenÂ Vorverkaufstermin â exklusiv fÃ¼r Mitglieder. Dieser wird rechtzeitig auf den offiziellen VereinskanÃ¤le",
+            "Heimspiele? FÃ¼r jedes Heimspiel bestimmt der FC einen eigenenÂ Vorverkaufstermin â exklusiv fÃ¼r Mitglieder. Dieser wird rechtzeitig auf den offiziellen VereinskanÃ¤len verÃ¶ffentlicht.Â Die entsprechende Preisliste findest DuÂ hier . Pro Bundesliga-Heimspiel kÃ¶nnen maximal zwei Ticket"
+          ],
+          "major_notices": [
+            "ergieSTADION stehen 50.000 PlÃ¤tze zur VerfÃ¼gung, darunter 8.000 Steh- und 3.700 BusinessplÃ¤tze. Um ein ausreichendes Kontingent an Tageskarten zum Verkauf anbieten zu kÃ¶nnen, begrenzt der FC die Gesamtzahl der Dauerkarten auf 25.500 StÃ¼ck. Das Gastkontingent belÃ¤uft sich auf zehn Prozent der GesamtkapazitÃ¤t (Sitz- und Ste",
+            "ird mit dem Beginn des jeweiligen Mitgliedervorverkaufs fÃ¼r eine Begegnung freigeschaltet. Bis zweieinhalb Stunden vor Spielbeginn kÃ¶nnen die entsprechenden Karten dann Ã¼ber den Regler unter âMEINE TICKETBÃRSEâ zum Weiterverkauf angeboten werden. Weitere Informationen zur TicketbÃ¶rse findest Du hier . Zur TicketbÃ¶rse Sp",
+            "er- und Tageskarten im Sitzplatzbereich â sollte kein Anspruch auf eine ErmÃ¤Ãigung bestehen â bequem bis kurz vor Anpfiff auf Vollzahlerkarten aufgewertet werden â ganz ohne Warteschlange. Aufwertungen sind in der Regel ab 48 Stunden vor dem jeweiligen Heimspiel mÃ¶glich. SelbstverstÃ¤ndlich kÃ¶nnen ermÃ¤Ãigte Dauer-",
+            "mit dem Betreff \"RÃ¼ckgabe Rollstuhl- / Sehbehindertenplatz\" an service@fc.de . Frist hierfÃ¼r ist sieben Tage vor dem Spieltermin. Wie bestelle ich AuswÃ¤rtstickets fÃ¼r den Rollstuhl- oder Sehbehindertenbereich? Ab Bekanntgabe des Spielplans kÃ¶nnen FC-Mitglieder ihr Interesse an diesen Tickets hier bekunden. Interessensbekund",
+            "mit dem Betreff \"RÃ¼ckgabe Rollstuhl- / Sehbehindertenplatz\" an service@fc.de . Frist hierfÃ¼r ist sieben Tage vor dem Spieltermin. Wie beantrage ich die Mitnahme eines Assistenzhundes im RheinEnergieSTADION? Assistenzhunde sind unter bestimmten Voraussetzungen bei Heimspielen des 1. FC KÃ¶ln im RheinEnergieSTADION willkommen. S",
+            "ist zu den folgenden Servicezeiten erreichbar: Montags bis freitags: 9 bis 18Â Uhr Heimspiele: Ab min. vier Stunden vor Spielbeginn bis min. zwei Stunden vor Anpfiff. Newsletter - Anmeldung Newsletter - Anmeldung Jobs Medien Kontakt Service Fanshop FAQ Widerruf Retourenportal HÃ¤ndleranfrage GewÃ¤hrleistung *Aktionsbedingungen Za",
+            "eichbar: Montags bis freitags: 9 bis 18Â Uhr Heimspiele: Ab min. vier Stunden vor Spielbeginn bis min. zwei Stunden vor Anpfiff. Newsletter - Anmeldung Newsletter - Anmeldung Jobs Medien Kontakt Service Fanshop FAQ Widerruf Retourenportal HÃ¤ndleranfrage GewÃ¤hrleistung *Aktionsbedingungen Zahlungsmittel Versandarten Impressu"
+          ]
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "bvb-rbl": {
+      "status": "monitoring",
+      "sources": {
+        "https://www.bvb.de/de/de/tickets.html": {
+          "hash": "c30b0119dffc66ac7b671a8c4f026310961b06806a88a08331d5466f05a9fcac",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "BVB-Tickets | Offizieller Shop [Hier Tickets kaufen] JavaScript ist deaktiviert Sie haben in Ihrem Browser JavaScript deaktiviert, dies wird jedoch von unserer Website benötigt. Bitte aktivie",
+            "BVB-Tickets | Offizieller Shop [Hier Tickets kaufen] JavaScript ist deaktiviert Sie haben in Ihrem Browser JavaScript deaktiviert, dies wird jedoch von unserer Website benötigt. Bitte aktivieren Sie JavaScript in Ihrem Brows",
+            "rowser. SPRACHE Deutsch English Vielleicht wirst du hier fündig: News Mannschaften Männer Spielplan Tickets Fanshop BVB-TV Kontakt BVB-Account Melde Dich jetzt an oder registriere Dich und profitiere von den Vorteilen des BVB-Accounts : Personalisierte Inhalte, die wirklich zu Dir passe",
+            "LOGOUT Bist Du Dir sicher, dass Du Dich aus deinem BVB-Account ausloggen möchtest? ABBRECHEN LOGOUT Tickets Fanshop BVB-TV Mitgliedschaft Service Aktuelles News BVB-TV BVB-Podcasts Gefühlt Abseits Nachwuchspodcast Fan-Podcast Gebaut für Fußball Netradio BVB-Blindenreportage Transfers Ma",
+            "Mannschaften Fußball Männer Frauen 1. Mannschaft 2. Mannschaft U17 U16 Heimspiele & Trainingsstätte Tickets & Kontakt Partner Nachwuchs U-Mannschaften U23 U19 U17 U16 U15 U14 U13 U12 U11 U10 U9 Erfolge Meister & Pokal Leitende Personen Konzept & Philosophie Konzept Vision Mission Überga",
+            "1. Damen 2. Damen Jugend A-Jugend B-Jugend C-Jugend D-Jugend E-Jugend Spielstätten Chronik Partner Tickets & Kontakt Tischtennis 1. Mannschaft Trainings- und Spielstätte Tickets Partner Integrationssport Torball Blindenfußball eFootball Turniere Challenges Gaming-News Team Dennis Malch",
+            "Spielstätten Chronik Partner Tickets & Kontakt Tischtennis 1. Mannschaft Trainings- und Spielstätte Tickets Partner Integrationssport Torball Blindenfußball eFootball Turniere Challenges Gaming-News Team Dennis Malcherczyk Luca Weber Francesco Allocca Lucas Geerken Erné Embeli Alexander",
+            "alcherczyk Luca Weber Francesco Allocca Lucas Geerken Erné Embeli Alexander Steinmetz VBL Spielplan Tickets Ticket-Informationen Vorverkaufstermine Ticket-Preise Ticket-News Zweitmarkt Zweitmarkt für Käufer Zweitmarkt für Verkäufer Ticket+ Bistro09: Heimspiel-Ticket & all you can eat Fa"
+          ],
+          "major_notices": [
+            "r den Baum! Am Mittwoch, 27. Januar 2027, empfängt Borussia Dortmund AEK Athen zum Flutlichtspiel im SIGNAL IDUNA PARK. Anstoß ist um 21 Uhr.<\\/p>\\n\",\"xdm:linkURL\":\"https://www.bvb.de/de/de/aktuelles/news/news.html/2026/12/21/Champions-League-unterm-Weihnachtsbaum-Verschenkt-Tickets-fuer-den-BVB-gegen-AEK-Athen.html\",\"@type\"",
+            "r den Baum! Am Mittwoch, 27. Januar 2027, empfängt Borussia Dortmund AEK Athen zum Flutlichtspiel im SIGNAL IDUNA PARK. Anstoß ist um 21 Uhr.<\\/p>\\n\",\"title\":\"Teaser Text\",\"multiValue\":false,\"value\":\"Ihr sucht noch ein Weihnachtsgeschenk für einen BVB-Fan? Dann legt ein Stück Champions League unter den Baum! Am Mittwoch, 27.",
+            "r den Baum! Am Mittwoch, 27. Januar 2027, empfängt Borussia Dortmund AEK Athen zum Flutlichtspiel im SIGNAL IDUNA PARK. Anstoß ist um 21 Uhr.\",\"exportedType\":\"text/html\"},\"scheduledPush\":{\"multiLine\":false,\"dataType\":\"boolean\",\"name\":\"scheduledPush\",\"title\":\"Scheduled Push Notification?\",\"multiValue\":false,\"value\":false,\"exp",
+            "nd den direkten Einzug ins Achtelfinale?<br>\\n<\\/p>\\n<p>Jetzt Tickets sichern und Vorfreude verschenken!&nbsp;Der freie Vorverkauf läuft im&nbsp;<a href=\\\"https://www.ticket-onlineshop.com/ols/bvb/de/maenner/channel/shop/areaplan/venue/event/674889?utm_source=bvbde&amp;utm_medium=news&amp;utm_campaign=tickets_athen2627&amp;bvb_c",
+            "ans können bis zu sechs Tickets erwerben.<\\/p>\\n<p><i>Fans von AEK Athen müssen sich an den Gastverein wenden, denn ein Ticketverkauf an Gästefans wird über Borussia Dortmund nicht angeboten.&nbsp;Anhänger des Gastvereins müssen damit rechnen, beim Zugang zu anderen Bereichen als dem Gästeblock abgewiesen zu werden!<\\/i><\\/p>\\n\",\"t",
+            "ans können bis zu sechs Tickets erwerben.<\\/p>\\n<p><i>Fans von AEK Athen müssen sich an den Gastverein wenden, denn ein Ticketverkauf an Gästefans wird über Borussia Dortmund nicht angeboten.&nbsp;Anhänger des Gastvereins müssen damit rechnen, beim Zugang zu anderen Bereichen als dem Gästeblock abgewiesen zu werden!<\\/i><\\/p>\\n\",\"e",
+            "gleichliche Flutlicht-Atmosphäre im schönsten Stadion der Welt, wie sie nur die Champions League bieten kann. Der freie Vorverkauf ist im <a href=\\\"https://www.ticket-onlineshop.com/ols/bvb/de/maenner/channel/shop/areaplan/venue/event/674889?utm_source=bvbde&amp;utm_medium=news&amp;utm_campaign=profi-tickets2627&amp;bvb_cid=prof",
+            "bis zu sechs Tickets erwerben.<\\/p>\\n<p><b>Fans von AEK Athen<\\/b>&nbsp;müssen sich an den Gastverein wenden, denn ein Ticketverkauf an Gästefans wird über Borussia Dortmund nicht angeboten.&nbsp;Anhänger des Gastvereins müssen damit rechnen, beim Zugang zu anderen Bereichen als dem Gästeblock abgewiesen zu werden!<\\/p>\\n\",\"title\""
+          ]
+        },
+        "https://www.bvb.de/de/de/tickets/ticket-informationen/zweitmarkt.html": {
+          "hash": "1dfb0eb9450e3c3b74c560371761d9ff6106022fcc73e60ca3d9d4d92094b438",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "BVB-Ticket-Zweitmarkt | Offizielle Ticketbörse [Tickets sichern] JavaScript ist deaktiviert Sie haben in Ihrem Browser JavaScript deaktiviert, dies wird jedoch von unserer Website benötigt.",
+            "BVB-Ticket-Zweitmarkt | Offizielle Ticketbörse [Tickets sichern] JavaScript ist deaktiviert Sie haben in Ihrem Browser JavaScript deaktiviert, dies wird jedoch von unserer Website benötigt. Bitte aktiv",
+            "BVB-Ticket-Zweitmarkt | Offizielle Ticketbörse [Tickets sichern] JavaScript ist deaktiviert Sie haben in Ihrem Browser JavaScript deaktiviert, dies wird jedoch von unserer Website benötigt. Bitte aktivieren Sie JavaScript in Ihrem Brow",
+            "rowser. SPRACHE Deutsch English Vielleicht wirst du hier fündig: News Mannschaften Männer Spielplan Tickets Fanshop BVB-TV Kontakt BVB-Account Melde Dich jetzt an oder registriere Dich und profitiere von den Vorteilen des BVB-Accounts : Personalisierte Inhalte, die wirklich zu Dir passe",
+            "LOGOUT Bist Du Dir sicher, dass Du Dich aus deinem BVB-Account ausloggen möchtest? ABBRECHEN LOGOUT Tickets Fanshop BVB-TV Mitgliedschaft Service Aktuelles News BVB-TV BVB-Podcasts Gefühlt Abseits Nachwuchspodcast Fan-Podcast Gebaut für Fußball Netradio BVB-Blindenreportage Transfers Ma",
+            "Mannschaften Fußball Männer Frauen 1. Mannschaft 2. Mannschaft U17 U16 Heimspiele & Trainingsstätte Tickets & Kontakt Partner Nachwuchs U-Mannschaften U23 U19 U17 U16 U15 U14 U13 U12 U11 U10 U9 Erfolge Meister & Pokal Leitende Personen Konzept & Philosophie Konzept Vision Mission Überga",
+            "1. Damen 2. Damen Jugend A-Jugend B-Jugend C-Jugend D-Jugend E-Jugend Spielstätten Chronik Partner Tickets & Kontakt Tischtennis 1. Mannschaft Trainings- und Spielstätte Tickets Partner Integrationssport Torball Blindenfußball eFootball Turniere Challenges Gaming-News Team Dennis Malch",
+            "Spielstätten Chronik Partner Tickets & Kontakt Tischtennis 1. Mannschaft Trainings- und Spielstätte Tickets Partner Integrationssport Torball Blindenfußball eFootball Turniere Challenges Gaming-News Team Dennis Malcherczyk Luca Weber Francesco Allocca Lucas Geerken Erné Embeli Alexander"
+          ],
+          "major_notices": []
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "bmg-s04": {
+      "status": "monitoring",
+      "sources": {
+        "https://www.borussia.de/tickets": {
+          "hash": "24a5ba77fe389aa6b3fa3e4b8a9dc6a650845365f34b6b2bf1acfd82c9ee6e2a",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Tickets | Borussia Mönchengladbach"
+          ],
+          "major_notices": []
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "scp-fca": {
+      "status": "monitoring",
+      "sources": {
+        "https://www.scp07.de/Tickets-kaufen/": {
+          "hash": "87a3de81e08531bedef41c9dba775286f30983e4be8565f36145e93af86743dc",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Tickets kaufen - Tickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf",
+            "Tickets kaufen - Tickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf Facebook SCP07 au",
+            "Tickets kaufen - Tickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf Facebook SCP07 auf Instagra",
+            "ickets - Tickets - SC Paderborn 07 Zur Primärnavigation springen. Zum Hauptinhalt springen. Fanshop Tickets Kids Club Fussballschule Mitgliedschaft Newsletter SCP07 auf Facebook SCP07 auf Instagram SCP07 auf WhatsApp LinkedIn SCP07 TV Teams Profis Mannschaft Spielplan Tabelle Trainingsz",
+            "t Behinderung Allgemeines Gästefans Mobilitätsservice SCP07-Fanclubs SCP07-Fanclubs Fanclubgründung Tickets Tickets Aktuelles Tickets kaufen FAQ Nachhaltigkeit Unsere Strategie Wir als SCP07 Unser Leitbild Unsere Vision Unsere Mission Unsere Ziele Herzblut. Verbindet. Unser Ansatz Unser",
+            "erung Allgemeines Gästefans Mobilitätsservice SCP07-Fanclubs SCP07-Fanclubs Fanclubgründung Tickets Tickets Aktuelles Tickets kaufen FAQ Nachhaltigkeit Unsere Strategie Wir als SCP07 Unser Leitbild Unsere Vision Unsere Mission Unsere Ziele Herzblut. Verbindet. Unser Ansatz Unsere Partne",
+            "Gästefans Mobilitätsservice SCP07-Fanclubs SCP07-Fanclubs Fanclubgründung Tickets Tickets Aktuelles Tickets kaufen FAQ Nachhaltigkeit Unsere Strategie Wir als SCP07 Unser Leitbild Unsere Vision Unsere Mission Unsere Ziele Herzblut. Verbindet. Unser Ansatz Unsere Partner NULLSIEBEN Bildu",
+            "1.2027 | 15.30 Uhr : Online-Ticketshop Alle Infos zur Mitgliederversammlung Viele Möglichkeiten Die Tickets zu den Auswärtsspielen des SC Paderborn 07 können online , telefonisch und im Fanshop auf dem Vorplatz der Home Deluxe Arena erworben werden. Für die Heimspiele wird ein Bewerbung"
+          ],
+          "major_notices": [
+            "- 18 Uhr Samstag: 10 - 13 Uhr An Heimspieltagen: Bis auf Weiteres öffnet der Fanshop an Heimspieltagen zwei Stunden vor Anpfiff bis 30 Minuten nach Abpfiff. Der Pavillon auf der Ostseite und der Verkaufswagen auf dem Vorplatz können ebenfalls ab zwei Stunden vor Anpfiff bis 30 Minuten nach Abpfiff aufgesucht werden. Block- un",
+            "nach Abpfiff. Der Pavillon auf der Ostseite und der Verkaufswagen auf dem Vorplatz können ebenfalls ab zwei Stunden vor Anpfiff bis 30 Minuten nach Abpfiff aufgesucht werden. Block- und Preisübersicht Hier findest Du die Block- und Preisübersicht für Dauer- und Einzelkarten der Bundesliga-Saison 2026/2027. Block- und Preisübe"
+          ]
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "boc-fcn": {
+      "status": "monitoring",
+      "sources": {
+        "https://www.vfl-bochum.de/shop-tickets/": {
+          "hash": "8471212214107169365ab1d10e8f9d2efb52249dcd4d5c88808d09d50420bdc5",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Shop & Tickets · VfL Bochum 1848 Aktuell Zurück News Termine 1848TV VfL -Echo Top-Themen Profis Frauen Talentwerk Fans Verein Teams Zurück Spielplan Tabelle Profis Frauen Unsere Teams Frauen & M",
+            "e Stadionführungen Besucher:innen-Infos Anreise + Parken Stadionordnung + Sicherheitspolitik Shop & Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest",
+            "onordnung + Sicherheitspolitik Shop & Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live",
+            "g + Sicherheitspolitik Shop & Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben",
+            "tspolitik Shop & Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben? Sichere dir",
+            "hop & Tickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben? Sichere dir dein Ticke",
+            "ickets Zurück Online-Shop Fanshops Ticketshop VfL -Bonuswelt Tickets Ticket-Infos Ticket-FAQ Ticket-Zweitmarkt VfL.ID Unsere Shops Hol dir noch mehr VfL Direkt zum Ticketshop Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben? Sichere dir dein Ticket ganz einf",
+            "Du möchtest unsere Profis, die Frauenmannschaft oder das Talentwerk live erleben? Sichere dir dein Ticket ganz einfach online in unserem Ticketshop. Hier geht es zum Onlineshop Zeige deine Verbundenheit zum VfL Bochum 1848 – mit Trikots, Fanartikeln und exklusiven Kollektionen. Entdec"
+          ],
+          "major_notices": []
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "osn-fce": {
+      "status": "monitoring",
+      "sources": {
+        "https://www.vfl.de/tickets": {
+          "hash": "a90a002b8c02eaf2e02a2dfb193e4bb86c7b522e8041494944cf158ec7a84dec",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Tickets für Heim- und Auswärtsspiele | VfL Osnabrück News Alle Meldungen VfL-TV Teams Kader Spielplan Tabelle Trainingszeiten Transfers Zum Nachwuchs Brücke Brückentag Ticketinfos Histori",
+            "tinfos Historie Museum Stadionführung Events Stadionsanierung Awareness-Konzept Ticketing Übersicht Vorverkauf Preise Kinder & Familien Gemeinwohltickets VfL Klubstruktur Erreichbarkeit Brücken bauen Verein Mitgliedschaft Jobs Business Unsere Partner Vermarktungsteam Partner werden Hospita",
+            "tadion Fans Übersicht fanbeauftragte Fanprojekt Fanshops Fanclubs Liveradio Gästeinformationen Mehr Tickets Merch News Teams Brücke Ticketing VfL Business Partneraktionen Nachwuchs Fans Matchcenter ESport Tickets Merch Ticketing Die Heimspiele des VfL Osnabrück werden an der Bremer Brüc",
+            "ts Merch News Teams Brücke Ticketing VfL Business Partneraktionen Nachwuchs Fans Matchcenter ESport Tickets Merch Ticketing Die Heimspiele des VfL Osnabrück werden an der Bremer Brücke im Stadtteil Schinkel ausgetragen. Unser Wohnzimmer weist eine Kapazität von 15.741 Zuschauern auf. Ei",
+            "mmer weist eine Kapazität von 15.741 Zuschauern auf. Eintrittskarten können am einfachsten über den TICKET-SHOP erworben werden. Darüber hinaus können Tickets im Fanshop an der Bremer Brücke oder über die Ticket-Hotline erworben werden. Eine Reservierung von Eintrittskarten ist grundsä",
+            ". Eintrittskarten können am einfachsten über den TICKET-SHOP erworben werden. Darüber hinaus können Tickets im Fanshop an der Bremer Brücke oder über die Ticket-Hotline erworben werden. Eine Reservierung von Eintrittskarten ist grundsätzlich nicht möglich. Alle News zu Tickets VERKAUFSS",
+            "T-SHOP erworben werden. Darüber hinaus können Tickets im Fanshop an der Bremer Brücke oder über die Ticket-Hotline erworben werden. Eine Reservierung von Eintrittskarten ist grundsätzlich nicht möglich. Alle News zu Tickets VERKAUFSSTARTS SPIELTAG GEGNER ART DES VERKAUFS MITGLIEDER UND",
+            "rworben werden. Eine Reservierung von Eintrittskarten ist grundsätzlich nicht möglich. Alle News zu Tickets VERKAUFSSTARTS SPIELTAG GEGNER ART DES VERKAUFS MITGLIEDER UND/ODER DAUERKARTE* FREIER VERKAUF 17.01.2027, 13:30 Uhr SV Darmstadt 98 (H) Onlineshop / Fanshop läuft 23.01.2027, 13:"
+          ],
+          "major_notices": [
+            "cke Brückentag Ticketinfos Historie Museum Stadionführung Events Stadionsanierung Awareness-Konzept Ticketing Übersicht Vorverkauf Preise Kinder & Familien Gemeinwohltickets VfL Klubstruktur Erreichbarkeit Brücken bauen Verein Mitgliedschaft Jobs Business Unsere Partner Vermarktungsteam Partner werden Hospitality Events im Stadi",
+            "d) ihre Kinder mitnehmen. Dabei gilt: Pro Kinderkarte maximal zwei Erwachsene. Die GiroLive-Familientickets sind nur im Vorverkauf und nicht an den Tageskassen erhältlich. Auswärtstickets Die Verkaufszeiträume, Preise und die Größe von zur Verfügung gestellten Kontingenten von Auswärtstickets werden über die News auf der Website",
+            "bis vier Wochen vor dem jeweiligen Auswärtsspiel. Der Verkauf kann jeweils gestaffelt erfolgen mit einem priveligierten Vorverkauf an Mitglieder und Dauerkartenbesitzer. Der Vorverkauf endet in der Regel drei Tage vor dem Spiel, um eine Rücksendung von Hardcovertickets zum gastgebenden Verein einhalten zu können. In Ausnahmefäll",
+            "Verkauf kann jeweils gestaffelt erfolgen mit einem priveligierten Vorverkauf an Mitglieder und Dauerkartenbesitzer. Der Vorverkauf endet in der Regel drei Tage vor dem Spiel, um eine Rücksendung von Hardcovertickets zum gastgebenden Verein einhalten zu können. In Ausnahmefällen (Sonderzug, Buskonvoi etc.) kann der VfL von diesem",
+            "verkaufspreis gibt es lediglich an den Tageskassen. Die Gastvereine entscheiden dabei selber, ob sie ausschließlich ein Kontingent für Stehplätze oder eines für Stehplätze und Vario-Sitze anfordern. Für die Gastvereine bestehen drei Varianten der Distribution: 1. Präferierte Lösung: Hybrid Der VfL Osnabrück stellt dem Gastverein",
+            "der gewünschten Menge sowie einen Zugang zu seinem Online-Shop zur Verfügung, um einen hybriden analogen und digitalen Vorverkauf zu ermöglichen 2. Lösung: Hardcover Der VfL Osnabrück stellt dem Gastverein ausschließlich Hardcover-Tickets für einen analogen Vorverkauf zur Verfügung. 3. Lösung: Online a) Der VfL Osnabrück stellt",
+            "lichen 2. Lösung: Hardcover Der VfL Osnabrück stellt dem Gastverein ausschließlich Hardcover-Tickets für einen analogen Vorverkauf zur Verfügung. 3. Lösung: Online a) Der VfL Osnabrück stellt dem Gastverein einen Zugang zu seinem Online-Shop zur Verfügung, über den der Vorverkauf abgewickelt wird. b) Vereine, die ebenfalls die P",
+            "ösung: Online a) Der VfL Osnabrück stellt dem Gastverein einen Zugang zu seinem Online-Shop zur Verfügung, über den der Vorverkauf abgewickelt wird. b) Vereine, die ebenfalls die Plattform eventim für ihren Kartenverkauf nutzen, erhalten alternativ die Möglichkeit, den Gästebereich der Bremer Brücke in ihr System zu spiegeln und"
+          ]
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "f95-wue": {
+      "status": "monitoring",
+      "sources": {
+        "https://tickets.f95.de/f95/": {
+          "hash": "3a9a6a87a7c394be0d047c1e529afed206f97a8b737ae9453914996de0517c4b",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Offizieller Ticketshop - Fortuna Düsseldorf 1895 e.V. - Home Zum Inhalt springen Homepage Mitglieder Shop Tickets Bewerbungsplattform 0 / € 0,00 Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung",
+            "eller Ticketshop - Fortuna Düsseldorf 1895 e.V. - Home Zum Inhalt springen Homepage Mitglieder Shop Tickets Bewerbungsplattform 0 / € 0,00 Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Über",
+            "Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfrag",
+            "enschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinder",
+            "elde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkar",
+            "eimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden × Homepage Mitglieder Shop Tickets Home Themenübersicht Auswärtskarten ZWOTE Aktuelle Verhaltensregeln Spieltagsangebote für Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtst",
+            "Kinder Ticketanfragen für Menschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden Zum Login Registrieren Passwort vergessen Vor Zurück System.Collections.Generic.List`1[System.Object]?.Count Im Mitglieder-VVK! Fortuna Düsseldo",
+            "enschen mit Behinderung Anmelde-Übersicht Heimkarten Auswärtstickets VIP-Tickets Überraschungsplatz Mitglied werden Zum Login Registrieren Passwort vergessen Vor Zurück System.Collections.Generic.List`1[System.Object]?.Count Im Mitglieder-VVK! Fortuna Düsseldorf SV Waldhof Mannheim Im Mi"
+          ],
+          "major_notices": []
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "msv-sga": {
+      "status": "monitoring",
+      "sources": {
+        "https://www.msv-duisburg.de/aktuelles/tickets/": {
+          "hash": "fb53f596ab972d42078ed7c3bb3dd037f8012391e490532bc4d38ea377a7ed98",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets",
+            "Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten",
+            "Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageska",
+            "Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageskarten Schiedsrichterkarten Gruppenkarten",
+            "Tickets VIP-Tickets Tickets ZebraShop Newsletter Presse VIP-Tickets Tickets ZebraShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageskarten Schiedsrichterkarten Gruppenkarten VVK Stel",
+            "aShop Suchen Aktuelles News Zebra TV Zwischen Wedau und Westende: Der MSV-Podcast Termine Spielplan Tickets Dauerkarten Tageskarten Schiedsrichterkarten Gruppenkarten VVK Stellen ATGB Newsletter Service-Hinweis Zebras im Netz News 24.12.2026 #MSVereint | Der ZebraShop macht Winterpause",
+            "elle Arena In unserer Arena Anfahrt Arena Tipps Event-Location Stadionordnung Sicherheitsmanagement Tickets sichern! ZebraShop Museum Der Vizemeister-Film Legenden Ennatz MSV-eTalents Nachhaltigkeit Jobs & Praktika News 24.12.2026 #MSVereint | Der ZebraShop macht Winterpause 23.12.2026",
+            "Partner Zu den Partnern #MSVereint #MSVereint | Das steckt dahinter! Zum Artikel Navigation öffnen Tickets Neben dem Online-Shop und unseren Vorverkaufsstellen steht die telefonische Ticket Line unter folgender Nummer und zu folgenden Preisen zur Verfügung. Telefon: 01806–190203 (0,20"
+          ],
+          "major_notices": [
+            "itglieder 23.11.2026 Ticketinfo #MSVAAC | Jetzt Tickets für Aachen sichern! 17.11.2026 Ticketinfo #MSVHRO | Stationärer Vorverkauf ab Donnerstag frei zugänglich 16.11.2026 News #SGSMSV | So gibt's Tickets für das Auswärtsspiel in Großaspach 16.11.2026 News #F95MSV | Restkarten online im Verkauf 12.11.2026 News #MSVereint | So gi"
+          ]
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "fkoeln-vkoeln": {
+      "status": "monitoring",
+      "sources": {
+        "https://tickets.fortuna-koeln.de/": {
+          "hash": "2e53c2cdee1967a7f8ab048de30d7259d719a281c740b7e8d1b3970d7ce6d689",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Veranstaltungen von SC Fortuna Köln | vivenu Kopfzeile überspringen SC Fortuna Köln Homepage Mitglied werden Partner werden Fanshop Auswärtskarten SC Fortuna Köln Impressum des Veranstalters (öffnet in einem neuen Tab) Datenschutz des Veranstalters (öffnet in einem neuen Tab) AGB"
+          ],
+          "major_notices": []
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    },
+    "aac-fcs": {
+      "status": "monitoring",
+      "sources": {
+        "https://www.alemannia-aachen.de/tivoli/tickets/": {
+          "hash": "b73dca9190e32f399b9c6d8b9b577e1d784f1a71c8bac79c3c11c5f8c9dc8dbc",
+          "checked_local": "2026-12-24 07:50 EET",
+          "changed": false,
+          "error": null,
+          "signals": [
+            "Tickets | Tivoli | Alemannia Aachen Aktuell Nachrichten Termine Tivoli Echo Dauerkarten-Deal Radiostream Profis Mannschaft & Trainer Spiele & Tabelle Statistik Trainingsplan Geburtstage F",
+            "g Ansprechpartner Stellenanzeigen Jobbörse CSR Tivoli Stadion Stadiontouren Stadionsprecher Anreise Tickets Veranstaltungen Team Tivoli Akkreditierungen Stadionordnung Stadiongaststätte Klömpchensklub Gegen Rechtsextremismus am Tivoli Verbotene Symbolik am Tivoli Mitglieder Mitglied wer",
+            "ung Stadiongaststätte Klömpchensklub Gegen Rechtsextremismus am Tivoli Verbotene Symbolik am Tivoli Mitglieder Mitglied werden Downloads Kontakt Fans Fan-Infos Fanbeauftragte Fanbeirat Fan-Klubs Fanprojekt Archiv Saisonarchiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie",
+            "gaststätte Klömpchensklub Gegen Rechtsextremismus am Tivoli Verbotene Symbolik am Tivoli Mitglieder Mitglied werden Downloads Kontakt Fans Fan-Infos Fanbeauftragte Fanbeirat Fan-Klubs Fanprojekt Archiv Saisonarchiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafe",
+            "isonarchiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafel Kontakt Start Tickets Shop Aktuell Nachrichten Termine Tivoli Echo Dauerkarten-Deal Radiostream Profis Mannschaft & Trainer Spiele & Tabelle Statistik Trainingsplan Geburtstage Fußballschule Datenschut",
+            "hiv Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafel Kontakt Start Tivoli Tickets Aktuelles zum Ticketverkauf Aktuelles: Dauerkarten 2026/27 – Restrundenkarten ab sofort https://www.alemannia-aachen.de/aktuelles/nachrichten/faninfos/Jetzt-die-Restrunden-Dauerka",
+            "nz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafel Kontakt Start Tivoli Tickets Aktuelles zum Ticketverkauf Aktuelles: Dauerkarten 2026/27 – Restrundenkarten ab sofort https://www.alemannia-aachen.de/aktuelles/nachrichten/faninfos/Jetzt-die-Restrunden-Dauerkarte-sichern-21766E/ Auswärts",
+            "folgen Wir bitten darum, von Kartenanfragen für Spiele, die noch nicht im Verkauf sind, abzusehen. Tickets Informationen zu Dauer- und Tageskarten, Preisen und Vorverkaufsstellen Vorverkaufsstellen: Alemannia-Shop am Tivoli (Tages- und Dauerkarten für die Heimspiele, Fanartikel) Krefel"
+          ],
+          "major_notices": [
+            "v Bilanz Gegner Bilanz DFB-Pokal Vereins-Historie Tivoli-Historie Ahnentafel Kontakt Start Tivoli Tickets Aktuelles zum Ticketverkauf Aktuelles: Dauerkarten 2026/27 – Restrundenkarten ab sofort https://www.alemannia-aachen.de/aktuelles/nachrichten/faninfos/Jetzt-die-Restrunden-Dauerkarte-sichern-21766E/ Auswärts-Dauerkarten 2026/27",
+            "um die Uhr die Möglichkeit, Ihre Tages- und Dauerkarten für den Tivoli platzgenau zu bestellen – bis sechs Stunden vor Spielbeginn. Die Zahlung der via Internet bestellten Karten erfolgt per Kreditkarte, Paypal oder (bei Bestellung bis vier Tage vor dem Spiel) per Überweisung/Vorkasse. Bis vier Tage vor dem Spiel (je nach Zahlwe",
+            ", danach werden Karten am Info-Point gegenüber des Eingangs Südwest hinterlegt. Der Info-Point ist von zwei Stunden vor Spielbeginn bis einige Minuten vor Anstoß. Während der ersten Halbzeit können hinterlegte Karten noch an der Spätkasse im Südosten des Stadions abgeholt werden. Bei Abholung der hinterlegten Karten ist die Reser",
+            "t gegenüber des Eingangs Südwest hinterlegt. Der Info-Point ist von zwei Stunden vor Spielbeginn bis einige Minuten vor Anstoß. Während der ersten Halbzeit können hinterlegte Karten noch an der Spätkasse im Südosten des Stadions abgeholt werden. Bei Abholung der hinterlegten Karten ist die Reservierungsbestätigung sowie der",
+            "können keine Freikarten ausgegeben werden. Für Schiedsrichter mit gültigem Schiedsrichterausweis gibt es ebenfalls ein Kontingent von Freikarten, in der Regel für den Block S6, bei hoher Auslastung ggf. abweichend. Diese werden am Spieltag an der Kasse Nordwest gegen Vorlage des Schiedsrichter-Ausweises ausgegeben. Aktuell Nach"
+          ]
+        }
+      },
+      "vvk_start": null,
+      "limit": null,
+      "price_range": null,
+      "zweitmarkt": "unknown",
+      "last_alerted_iso": null,
+      "last_ok_local": "2026-12-24 07:50 EET"
+    }
   }
 }
