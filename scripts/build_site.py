@@ -256,9 +256,9 @@ def main() -> None:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10120f">
-  <meta name="description" content="Kymmenen saksalaisen jalkapallo-ottelun aikataulu- ja lippuseuranta.">
+  <meta name="description" content="Bundetour kevät 2027: otteluohjelma, aikataulu- ja lippuseuranta.">
   <link rel="icon" href="data:,">
-  <title>Matchday Germany — futismatkan seuranta</title>
+  <title>Bundetour 2027 kevät — futismatkan seuranta</title>
   <style>
     :root {{
       color-scheme: dark;
@@ -470,7 +470,7 @@ def main() -> None:
       <section class="hero" aria-labelledby="page-title">
         <div>
           <div class="eyebrow">Saksan jalkapallo · kevät 2027</div>
-          <h1 id="page-title">Yksi viikonloppu.<span>Kymmenen peliä.</span></h1>
+          <h1 id="page-title">Bundetour<span>2027 kevät</span></h1>
           <p class="hero-copy">
             Ottelut, lippuikkunat ja viralliset lähteet yhdessä paikassa.
             Seuranta kokoaa muutokset — sinä näet, mistä tieto tulee.
